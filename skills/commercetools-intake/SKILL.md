@@ -9,7 +9,7 @@ when_to_use:
 metadata:
   contentType: SKILL
   area:
-    - "Integrations"
+    - Activations
   docsSearch:
     products:
       - AI Hub

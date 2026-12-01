@@ -66,8 +66,8 @@ Columns:
 
 | Resource | Import API | This skill | Where |
 | :--- | :--- | :--- | :--- |
-| Order: number verbatim, line items, totals, tax, addresses, states | `order` | feed record, **opt-in** (`entities.orders`); unknown SKUs as custom line items | [feed-orders.md](feed-orders.md) |
-| Order shipping info, deliveries, returns | `order`, `order-patch` | no | |
+| Order: number verbatim, line items, totals, tax, addresses, states, shipping charge | `order` | feed record, **opt-in** (`entities.orders`); unknown SKUs as custom line items; the shipping method named, not referenced | [feed-orders.md](feed-orders.md) |
+| Order deliveries, parcels, tracking, returns | `order-patch` | no; they name line items by an `id` an import cannot set | [feed-orders.md](feed-orders.md) |
 | Order Edit | none | no | |
 | Cart, Quote Request, Staged Quote, Quote | none | no | |
 | Shopping List | none | no | |

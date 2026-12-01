@@ -1,6 +1,6 @@
 ---
 name: feed-orders
-description: "The opt-in order record: when an order history may be migrated, the subscriptions an import wakes, verbatim order numbers, discontinued SKUs as custom line items, totals the platform never checks, and what verify and teardown do."
+description: "The opt-in order record: when an order history may be migrated, the subscriptions an import wakes, verbatim order numbers, discontinued SKUs as custom line items, the shipping charge, totals the platform never checks, and what verify and teardown do."
 metadata:
   contentType: REFERENCE
 ---
@@ -48,6 +48,7 @@ before every `load --execute` that carries orders, with the count.
  "customer":"C-1001","completedAt":"2024-03-01T10:00:00Z",
  "orderState":"Complete","shipmentState":"Shipped","paymentState":"Paid",
  "shippingAddress":{"country":"GB","city":"Leeds"},
+ "shipping":{"methodName":"Standard delivery","price":"4.95"},
  "lineItems":[{"sku":"TEE-S","name":{"en-GB":"Tee"},"quantity":2,"price":"10.00",
                "taxRate":{"name":"VAT 20%","amount":0.2,"includedInPrice":true,"country":"GB"}}]}
 ```
@@ -63,9 +64,19 @@ before every `load --execute` that carries orders, with the count.
   from the lines on import, and accepts negative prices and quantities without
   an error ([Order Import](https://docs.commercetools.com/api/projects/orders-import.md)).
   `validate` refuses negative amounts and warns, once with a count, where a
-  total is not the sum of its lines: shipping, discounts and fees are not lines
-  in the record, so most real orders differ. Check a few against the source
-  before accepting the warning.
+  total is not the sum of its lines plus the `shipping` charge. A discount or a
+  fee is not carried in the record, so an order that had one differs; so does
+  an order whose shipping the adapter left out of `shipping`. Check a few
+  against the source before accepting the warning.
+- **Shipping is a charge and a name, not a reference.** The optional `shipping`
+  block holds `methodName`, `price` (`"0"` for free shipping) and, when the source
+  records one, `taxRate`. It becomes the order's `shippingInfo`, which an order
+  history prints and which makes the total add up. The method is named and never
+  referenced: a shipping method the project does not hold leaves the whole order
+  `unresolved` until it expires, and a method an order references cannot be
+  deleted afterwards ([Shipping Methods](https://docs.commercetools.com/api/projects/shippingMethods.md#delete-shippingmethod)).
+  `audit` refuses a plan that references one. See the
+  [shipping type](https://docs.commercetools.com/search.md?urn=ctp:import:type:ShippingInfoImportDraft).
 - **A SKU the feed does not declare becomes a custom line item.** Histories name
   discontinued products, and a line item for a variant that does not exist
   fails the whole order. The custom line keeps the name, unit price, quantity
@@ -90,8 +101,13 @@ before every `load --execute` that carries orders, with the count.
   data and PSP references are never migrated. The feed cannot express them, and
   `audit` refuses a plan that carries the first two.
 
-Not carried: shipping info, deliveries and parcels, and returns. Record them in
-`DECISIONS.md` as information loss if the source holds them.
+Not carried: deliveries, parcels and tracking, and returns. A delivery or a return
+names its line items by the platform-generated `id`, and an import cannot name a
+line item by `id` ([shipping type](https://docs.commercetools.com/search.md?urn=ctp:import:type:ShippingInfoImportDraft)).
+The pipeline writes the whole plan before any order exists, so it has no id to
+put in one, and an order it imports shows no tracking and no return, whatever the
+source held. `plan` records this as a lossy decision. Record it in `DECISIONS.md` as information
+loss if the source holds them.
 
 The full field list is the `order` definition in the pipeline's
 `schema/catalog-feed.schema.json`.
@@ -114,7 +130,7 @@ tickets. Diagnostics name order numbers and never emails.
   not one per order. A stop and what to do next are in
   [load-recovery.md](load-recovery.md#the-first-record-of-a-customer-or-order-stage-goes-alone).
 - **`verify`** compares the total, the number of line and custom line items,
-  and the three states. A missing order is usually an order number the project
+  the shipping method name and charge, and the three states. A missing order is usually an order number the project
   already held, or a customer or product that never resolved: read the order
   container's summary. If every order failed with "invalid product variant
   identification information", the pipeline in use sends the SKU without the key
@@ -137,4 +153,7 @@ tickets. Diagnostics name order numbers and never emails.
 - [ ] The custom line item count was read in `MODEL-REVIEW.md` and accepted, or
       the discontinued products were added to the feed.
 - [ ] A sample of totals was checked against the source.
-- [ ] Shipping, deliveries and returns in the source are logged as not migrated.
+- [ ] The adapter fills `shipping` from the source's shipping charge, and the
+      order totals were checked with it.
+- [ ] Deliveries, parcels, tracking and returns in the source are logged as not
+      migrated.

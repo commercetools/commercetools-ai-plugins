@@ -1,0 +1,37 @@
+{
+  "key": "instore-customer-type",
+  "name": {
+    "en-US": "InStore Customer Type",
+    "en-GB": "InStore Customer Type",
+    "en-IE": "InStore Customer Type",
+    "en-AU": "InStore Customer Type"
+  },
+  "description": {
+    "en-US": "Customer fields for commercetools InStore.",
+    "en-GB": "Customer fields for commercetools InStore.",
+    "en-IE": "Customer fields for commercetools InStore.",
+    "en-AU": "Customer fields for commercetools InStore."
+  },
+  "resourceTypeIds": [
+    "customer"
+  ],
+  "fieldDefinitions": [
+    {
+      "name": "paymentAccountIds",
+      "label": {
+        "en-US": "Payment Account IDs",
+        "en-GB": "Payment Account IDs",
+        "en-IE": "Payment Account IDs",
+        "en-AU": "Payment Account IDs"
+      },
+      "required": false,
+      "type": {
+        "name": "Set",
+        "elementType": {
+          "name": "String"
+        }
+      },
+      "inputHint": "SingleLine"
+    }
+  ]
+}

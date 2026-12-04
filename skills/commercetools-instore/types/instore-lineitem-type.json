@@ -1,0 +1,174 @@
+{
+  "key": "instore-lineitem-type",
+  "name": {
+    "en-US": "InStore LineItem Type",
+    "en-GB": "InStore LineItem Type",
+    "en-IE": "InStore LineItem Type",
+    "en-AU": "InStore LineItem Type"
+  },
+  "description": {
+    "en-US": "LineItem customization for commercetools InStore carts & orders.",
+    "en-GB": "LineItem customization for commercetools InStore carts & orders.",
+    "en-IE": "LineItem customization for commercetools InStore carts & orders.",
+    "en-AU": "LineItem customization for commercetools InStore carts & orders."
+  },
+  "resourceTypeIds": [
+    "line-item"
+  ],
+  "fieldDefinitions": [
+    {
+      "name": "instoreTransactionId",
+      "label": {
+        "en-US": "InStore Transaction ID",
+        "en-GB": "InStore Transaction ID",
+        "en-IE": "InStore Transaction ID",
+        "en-AU": "InStore Transaction ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "purchaseLineItemId",
+      "label": {
+        "en-US": "Purchase LineItem ID",
+        "en-GB": "Purchase LineItem ID",
+        "en-IE": "Purchase LineItem ID",
+        "en-AU": "Purchase LineItem ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "returnComment",
+      "label": {
+        "en-US": "Return Comment",
+        "en-GB": "Return Comment",
+        "en-IE": "Return Comment",
+        "en-AU": "Return Comment"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "purchaseOrderId",
+      "label": {
+        "en-US": "Purchase Order ID",
+        "en-GB": "Purchase Order ID",
+        "en-IE": "Purchase Order ID",
+        "en-AU": "Purchase Order ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "MultiLine"
+    },
+    {
+      "name": "isGift",
+      "label": {
+        "en-US": "Gift",
+        "en-GB": "Gift",
+        "en-IE": "Gift",
+        "en-AU": "Gift"
+      },
+      "required": false,
+      "type": {
+        "name": "Boolean"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "fulfillment",
+      "label": {
+        "en-US": "fulfillment",
+        "en-GB": "fulfillment",
+        "en-IE": "fulfillment",
+        "en-AU": "fulfillment"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "salespersonId",
+      "label": {
+        "en-US": "Salesperson ID",
+        "en-GB": "Salesperson ID",
+        "en-IE": "Salesperson ID",
+        "en-AU": "Salesperson ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "priceOverrideCode",
+      "label": {
+        "en-US": "Price Override Code",
+        "en-GB": "Price Override Code",
+        "en-IE": "Price Override Code",
+        "en-AU": "Price Override Code"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "priceOverrideApprover",
+      "label": {
+        "en-US": "Price Override Approver",
+        "en-GB": "Price Override Approver",
+        "en-IE": "Price Override Approver",
+        "en-AU": "Price Override Approver"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "priceOverrideType",
+      "label": {
+        "en-US": "Price Override Type",
+        "en-GB": "Price Override Type",
+        "en-IE": "Price Override Type",
+        "en-AU": "Price Override Type"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "priceOverrideValue",
+      "label": {
+        "en-US": "Price Override Value",
+        "en-GB": "Price Override Value",
+        "en-IE": "Price Override Value",
+        "en-AU": "Price Override Value"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    }
+  ]
+}

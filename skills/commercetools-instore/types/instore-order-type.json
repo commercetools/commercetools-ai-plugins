@@ -1,0 +1,245 @@
+{
+  "key": "instore-order-type",
+  "name": {
+    "en-US": "InStore Order Type",
+    "en-GB": "InStore Order Type",
+    "en-IE": "InStore Order Type",
+    "en-AU": "InStore Order Type"
+  },
+  "description": {
+    "en-US": "Cart/Order type for commercetools InStore orders/returns.",
+    "en-GB": "Cart/Order type for commercetools InStore orders/returns.",
+    "en-IE": "Cart/Order type for commercetools InStore orders/returns.",
+    "en-AU": "Cart/Order type for commercetools InStore orders/returns."
+  },
+  "resourceTypeIds": [
+    "order"
+  ],
+  "fieldDefinitions": [
+    {
+      "name": "orderType",
+      "label": {
+        "en-US": "Order Type",
+        "en-GB": "Order Type",
+        "en-IE": "Order Type",
+        "en-AU": "Order Type"
+      },
+      "required": false,
+      "type": {
+        "name": "Enum",
+        "values": [
+          {
+            "key": "normal",
+            "label": "Normal"
+          },
+          {
+            "key": "in-store-purchase",
+            "label": "InStore Purchase"
+          },
+          {
+            "key": "in-store-return",
+            "label": "InStore Return"
+          },
+          {
+            "key": "in-store-exchange",
+            "label": "InStore Exchange"
+          }
+        ]
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "workstationId",
+      "label": {
+        "en-US": "Workstation ID",
+        "en-GB": "Workstation ID",
+        "en-IE": "Workstation ID",
+        "en-AU": "Workstation ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "locationId",
+      "label": {
+        "en-US": "Location ID",
+        "en-GB": "Location ID",
+        "en-IE": "Location ID",
+        "en-AU": "Location ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "employeeSaleId",
+      "label": {
+        "en-US": "Employee Sale ID",
+        "en-GB": "Employee Sale ID",
+        "en-IE": "Employee Sale ID",
+        "en-AU": "Employee Sale ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "employeeSaleRole",
+      "label": {
+        "en-US": "Employee Sale Role",
+        "en-GB": "Employee Sale Role",
+        "en-IE": "Employee Sale Role",
+        "en-AU": "Employee Sale Role"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "isEmailTriggered",
+      "label": {
+        "en-US": "isEmailTriggered",
+        "en-GB": "isEmailTriggered",
+        "en-IE": "isEmailTriggered",
+        "en-AU": "isEmailTriggered"
+      },
+      "required": false,
+      "type": {
+        "name": "Boolean"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "associateUserId",
+      "label": {
+        "en-US": "Associate User ID",
+        "en-GB": "Colleague User ID",
+        "en-IE": "Colleague User ID",
+        "en-AU": "Colleague User ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "sequenceNumber",
+      "label": {
+        "en-US": "Sequence Number",
+        "en-GB": "Sequence Number",
+        "en-IE": "Sequence Number",
+        "en-AU": "Sequence Number"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "isSuspended",
+      "label": {
+        "en-US": "Suspended",
+        "en-GB": "Suspended",
+        "en-IE": "Suspended",
+        "en-AU": "Suspended"
+      },
+      "required": false,
+      "type": {
+        "name": "Boolean"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "suspendedReference",
+      "label": {
+        "en-US": "Suspended Reference",
+        "en-GB": "Suspended Reference",
+        "en-IE": "Suspended Reference",
+        "en-AU": "Suspended Reference"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "suspendedReason",
+      "label": {
+        "en-US": "Suspended Reason",
+        "en-GB": "Suspended Reason",
+        "en-IE": "Suspended Reason",
+        "en-AU": "Suspended Reason"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "receiptEmail",
+      "label": {
+        "en-US": "Email to send receipt",
+        "en-GB": "Email to send receipt",
+        "en-IE": "Email to send receipt",
+        "en-AU": "Email to send receipt"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "receiptPhone",
+      "label": {
+        "en-US": "Phone to send receipt",
+        "en-GB": "Phone to send receipt",
+        "en-IE": "Phone to send receipt",
+        "en-AU": "Phone to send receipt"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "inStore-userId",
+      "label": {
+        "en-US": "Userid"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "receiptTypes",
+      "label": {
+        "en-US": "Receipt types"
+      },
+      "required": false,
+      "type": {
+        "name": "Set",
+        "elementType": {
+          "name": "String"
+        }
+      },
+      "inputHint": "SingleLine"
+    }
+  ]
+}

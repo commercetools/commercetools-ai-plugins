@@ -1,0 +1,146 @@
+{
+  "key": "instore-payment-type",
+  "name": {
+    "en-US": "InStore Payment Type",
+    "en-GB": "InStore Payment Type",
+    "en-IE": "InStore Payment Type",
+    "en-AU": "InStore Payment Type"
+  },
+  "description": {
+    "en-US": "Payment customization for commercetools InStore payments.",
+    "en-GB": "Payment customization for commercetools InStore payments.",
+    "en-IE": "Payment customization for commercetools InStore payments.",
+    "en-AU": "Payment customization for commercetools InStore payments."
+  },
+  "resourceTypeIds": [
+    "payment"
+  ],
+  "fieldDefinitions": [
+    {
+      "name": "instoreTransactionId",
+      "label": {
+        "en-US": "InStore Transaction ID",
+        "en-GB": "InStore Transaction ID",
+        "en-IE": "InStore Transaction ID",
+        "en-AU": "InStore Transaction ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "issuerId",
+      "label": {
+        "en-US": "Payment Issuer ID",
+        "en-GB": "Payment Issuer ID",
+        "en-IE": "Payment Issuer ID",
+        "en-AU": "Payment Issuer ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "paymentProcessor",
+      "label": {
+        "en-US": "Payment Processor",
+        "en-GB": "Payment Processor",
+        "en-IE": "Payment Processor",
+        "en-AU": "Payment Processor"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "walletBarcode",
+      "label": {
+        "en-US": "Wallet Barcode",
+        "en-GB": "Wallet Barcode",
+        "en-IE": "Wallet Barcode",
+        "en-AU": "Wallet Barcode"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "creditAccountName",
+      "label": {
+        "en-US": "Credit Account Name",
+        "en-GB": "Credit Account Name",
+        "en-IE": "Credit Account Name",
+        "en-AU": "Credit Account Name"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "creditAccountNumber",
+      "label": {
+        "en-US": "Credit Account Number",
+        "en-GB": "Credit Account Number",
+        "en-IE": "Credit Account Number",
+        "en-AU": "Credit Account Number"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "customerNumber",
+      "label": {
+        "en-US": "Customer Identifier",
+        "en-GB": "Customer Identifier",
+        "en-IE": "Customer Identifier",
+        "en-AU": "Customer Identifier"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "purchaseOrderNumber",
+      "label": {
+        "en-US": "Purchase Order Number",
+        "en-GB": "Purchase Order Number",
+        "en-IE": "Purchase Order Number",
+        "en-AU": "Purchase Order Number"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "externalId",
+      "label": {
+        "en-US": "External Identifier",
+        "en-GB": "External Identifier",
+        "en-IE": "External Identifier",
+        "en-AU": "External Identifier"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    }
+  ]
+}

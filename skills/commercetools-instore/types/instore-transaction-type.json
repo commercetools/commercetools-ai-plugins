@@ -1,0 +1,62 @@
+{
+  "key": "instore-transaction-type",
+  "name": {
+    "en-US": "InStore Transaction Type",
+    "en-GB": "InStore Transaction Type",
+    "en-IE": "InStore Transaction Type",
+    "en-AU": "InStore Transaction Type"
+  },
+  "description": {
+    "en-US": "Transaction Type for InStore payment transactions.",
+    "en-GB": "Transaction Type for InStore payment transactions.",
+    "en-IE": "Transaction Type for InStore payment transactions.",
+    "en-AU": "Transaction Type for InStore payment transactions."
+  },
+  "resourceTypeIds": [
+    "transaction"
+  ],
+  "fieldDefinitions": [
+    {
+      "name": "instoreTransactionId",
+      "label": {
+        "en-US": "InStore Transaction ID",
+        "en-GB": "InStore Transaction ID",
+        "en-IE": "InStore Transaction ID",
+        "en-AU": "InStore Transaction ID"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "cashRounding",
+      "label": {
+        "en-US": "Cash Rounding",
+        "en-GB": "Cash Rounding",
+        "en-IE": "Cash Rounding",
+        "en-AU": "Cash Rounding"
+      },
+      "required": false,
+      "type": {
+        "name": "Boolean"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "externalId",
+      "label": {
+        "en-US": "External Identifier",
+        "en-GB": "External Identifier",
+        "en-IE": "External Identifier",
+        "en-AU": "External Identifier"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    }
+  ]
+}

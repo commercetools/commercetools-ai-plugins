@@ -12,6 +12,7 @@
         "commercetools-commerce-patterns",
         "commercetools-connect",
         "commercetools-custom-application",
+        "commercetools-instore",
         "commercetools-intake",
         "commercetools-integration-layer",
         "commercetools-integrations",

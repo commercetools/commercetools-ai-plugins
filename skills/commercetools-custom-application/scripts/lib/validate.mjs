@@ -4,6 +4,7 @@ const RESERVED = new Set([
   'account', 'audit-log', 'dashboard', 'categories', 'change-history', 'customers',
   'exports', 'discounts', 'operations', 'impex', 'imports', 'imports-exports',
   'orders', 'products', 'settings', 'welcome', 'disabled', 'standalone-prices',
+  'loyalty',
 ]);
 
 export function validateEntryPointUriPath(value) {

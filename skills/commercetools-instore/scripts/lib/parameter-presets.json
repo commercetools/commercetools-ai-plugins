@@ -1,0 +1,524 @@
+{
+  "default": {
+    "name": "Default",
+    "description": "Default parameter set",
+    "temporary": false,
+    "start_date": null,
+    "end_date": null,
+    "parameters": [
+      {
+        "name": "Cash_Accepted",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Maximum_Cash_Accepted",
+        "type": "Currency",
+        "value": "2000.00",
+        "immutable": false
+      },
+      {
+        "name": "Enable_Printer",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Blind_Count",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Summary_or_Detail_Count",
+        "type": "Choice",
+        "value": "Detail",
+        "immutable": false
+      },
+      {
+        "name": "Safe_Reserve_Amount",
+        "type": "Currency",
+        "value": "1000.00",
+        "immutable": false
+      },
+      {
+        "name": "Gift_Receipt_Refund_Options",
+        "type": "Selection",
+        "value": "Cash,Voucher",
+        "immutable": false
+      },
+      {
+        "name": "Receipted_Refund_Options",
+        "type": "Selection",
+        "value": "Cash,Voucher,Credit,Debit,Wallet,PayOnAccount",
+        "immutable": false
+      },
+      {
+        "name": "Unreceipted_Refund_Options",
+        "type": "Selection",
+        "value": "Cash,Voucher",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Unreferenced_Credit_Refunds",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Max_Unreceipted_Cash_Refund",
+        "type": "Currency",
+        "value": "50.00",
+        "immutable": false
+      },
+      {
+        "name": "Max_Gift_Receipted_Cash_Refund",
+        "type": "Currency",
+        "value": "100.00",
+        "immutable": false
+      },
+      {
+        "name": "Minimum_Drawer_Cash",
+        "type": "Currency",
+        "value": "20.00",
+        "immutable": false
+      },
+      {
+        "name": "Cash_Refund_Threshold",
+        "type": "Currency",
+        "value": "20.00",
+        "immutable": false
+      },
+      {
+        "name": "Drawer_Reserve_Amount",
+        "type": "Currency",
+        "value": "50.00",
+        "immutable": false
+      },
+      {
+        "name": "Cards_Accepted",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Gift_Cards_Accepted",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Digital_Wallets_Accepted",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Print_Receipt_for_Cash_Transfer_Out",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Print_Receipt_for_Cash_Out",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Print_Receipt_for_Cash_In",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Print_Receipt_for_Cash_Count",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Print_Receipt_for_Safe_Deposit",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Simulate_Printer",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Simulate_Cashdrawer",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Print_Receipt_for_Bank_Deposit",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Print_Receipt_for_Cash_Transfer_In",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Enable_Device_Bar",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Pay_On_Account_Accepted",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Pay_On_Account_Minimum_Amount_Due",
+        "type": "Currency",
+        "value": "00.00",
+        "immutable": false
+      },
+      {
+        "name": "Order_Payment_Options",
+        "type": "Selection",
+        "value": "Cash,Voucher,Credit,Debit",
+        "immutable": false
+      },
+      {
+        "name": "Automatically_Capture_Order_Payments",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Minimum_Card_Amount_Accepted",
+        "type": "Currency",
+        "value": "0.00",
+        "immutable": false
+      },
+      {
+        "name": "Maximum_Gift_Card_Accepted",
+        "type": "Currency",
+        "value": "1000.00",
+        "immutable": false
+      },
+      {
+        "name": "Pay_On_Account_Split_Tender",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Pay_On_Account_Displayed_Info",
+        "type": "Selection",
+        "value": "CompanyName,AuthorizedPurchaser,PaymentAccountIDs",
+        "immutable": false
+      },
+      {
+        "name": "Initial_Timeout",
+        "type": "Integer",
+        "value": "25",
+        "immutable": false
+      },
+      {
+        "name": "Reminder_Timeout",
+        "type": "Integer",
+        "value": "2",
+        "immutable": false
+      },
+      {
+        "name": "Maximum_Timeout",
+        "type": "Integer",
+        "value": "30",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Payment_Line_Item_Delete",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Refund_Line_Item_Delete",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Amount_Off_Line_Item",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Percent_Off_Line_Item",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Maximum_Percent_Off_Line_Item",
+        "type": "Integer",
+        "value": "20",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Price_Change_On_Line_Item",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Unreceipted_Return",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Receipted_Return",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Order_Item",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Save_Cart_As_Wishlist",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Automatic_Logout_After_Financial_Transaction",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Receipt_Print_Options",
+        "type": "Selection",
+        "value": "None,Paper,Email,Text",
+        "immutable": false
+      },
+      {
+        "name": "Enable_Soft_Login_With_PIN",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Mask_Soft_Login_PIN",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Soft_Login_Expiration_Time",
+        "type": "Integer",
+        "value": "480",
+        "immutable": false
+      },
+      {
+        "name": "Cash_Rounding_Mode",
+        "type": "Choice",
+        "value": "None",
+        "immutable": false
+      },
+      {
+        "name": "Maximum_Cash_Drawer_Retries",
+        "type": "Integer",
+        "value": "3",
+        "immutable": false
+      },
+      {
+        "name": "Maximum_QuickPay_Cash_Buttons",
+        "type": "Integer",
+        "value": "6",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Remove_Cart",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Print_Receipt_For_Nullified_Payment",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Add_Coupon",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Sell_Item",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Default_Scan_Mode",
+        "type": "Choice",
+        "value": "Sell",
+        "immutable": false
+      },
+      {
+        "name": "Pay_By_Link_Accepted",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Pay_By_Link_Minimum_Amount_Due",
+        "type": "Currency",
+        "value": "00.00",
+        "immutable": false
+      },
+      {
+        "name": "Pay_By_Link_Split_Tender",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Save_Item_To_Wishlist",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Collected_Shipping_Address_Info",
+        "type": "Selection",
+        "value": "country,title,salutation,firstName,lastName,streetName,streetNumber,additionalStreetInfo,postalCode,city,region,state,company,department,building,apartment,pOBox,additionalAddressInfo,",
+        "immutable": false
+      },
+      {
+        "name": "Required_Shipping_Address_Info",
+        "type": "Selection",
+        "value": "country,firstName,lastName,streetName,streetNumber,postalCode,city",
+        "immutable": false
+      },
+      {
+        "name": "Capture_Suspend_Cart_Identifier",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Suspend_Cart",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Exchange",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Resume_Cart",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Manage_Cash",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Manage_Devices",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Disconnected_Cash_Drawer_Override",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Defaulted_Customer_Email_Override",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Defaulted_Customer_Phone_Override",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Prompt_for_Gift_Receipt",
+        "type": "Boolean",
+        "value": "true",
+        "immutable": false
+      },
+      {
+        "name": "Relabel_QuickPay_ExactAmount",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Prompt_for_Purchase_Order_POA",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      }
+    ]
+  },
+  "ipad": {
+    "name": "iPad",
+    "description": "iPad parameters",
+    "temporary": false,
+    "start_date": null,
+    "end_date": null,
+    "parameters": [
+      {
+        "name": "Allow_Manage_Devices",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Cash_Accepted",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Allow_Manage_Cash",
+        "type": "Boolean",
+        "value": "false",
+        "immutable": false
+      },
+      {
+        "name": "Receipt_Print_Options",
+        "type": "Selection",
+        "value": "None,Email,Text",
+        "immutable": false
+      }
+    ]
+  }
+}

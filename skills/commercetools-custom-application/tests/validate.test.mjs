@@ -26,7 +26,7 @@ test('rejects leading, trailing and adjacent separators', () => {
 });
 
 test('rejects reserved names with a reserved message', () => {
-  for (const r of ['products', 'orders', 'settings', 'dashboard', 'standalone-prices']) {
+  for (const r of ['products', 'orders', 'settings', 'dashboard', 'standalone-prices', 'loyalty']) {
     const res = validateEntryPointUriPath(r);
     assert.equal(res.ok, false, r);
     assert.match(res.error, /reserved/i);

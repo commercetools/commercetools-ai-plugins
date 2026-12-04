@@ -1,0 +1,48 @@
+{
+  "key": "instore-category-type",
+  "name": {
+    "en-US": "InStore Category Type",
+    "en-GB": "InStore Category Type",
+    "en-IE": "InStore Category Type",
+    "en-AU": "InStore Category Type"
+  },
+  "description": {
+    "en-US": "Category fields for commercetools InStore colleague app features.",
+    "en-GB": "Category fields for commercetools InStore colleague app features.",
+    "en-IE": "Category fields for commercetools InStore colleague app features.",
+    "en-AU": "Category fields for commercetools InStore colleague app features."
+  },
+  "resourceTypeIds": [
+    "category"
+  ],
+  "fieldDefinitions": [
+    {
+      "name": "headerTitle",
+      "label": {
+        "en-US": "Header Title",
+        "en-GB": "Header Title",
+        "en-IE": "Header Title",
+        "en-AU": "Header Title"
+      },
+      "required": false,
+      "type": {
+        "name": "LocalizedString"
+      },
+      "inputHint": "SingleLine"
+    },
+    {
+      "name": "headerImage",
+      "label": {
+        "en-US": "Header Image (URL)",
+        "en-GB": "Header Image (URL)",
+        "en-IE": "Header Image (URL)",
+        "en-AU": "Header Image (URL)"
+      },
+      "required": false,
+      "type": {
+        "name": "String"
+      },
+      "inputHint": "SingleLine"
+    }
+  ]
+}

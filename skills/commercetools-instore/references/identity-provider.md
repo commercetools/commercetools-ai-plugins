@@ -72,6 +72,8 @@ node <skill-dir>/scripts/identity-provider.mjs init --project-key <project-key> 
 
 It reads Auth0's discovery document and writes `./.commercetools-instore/<project-key>/idp-config.json` with `type` `auth0`, `issuer` and `jwksUri` as Auth0 publishes them, the region's `redirectUri` and `audience`, `rolesClaim` `roles` and `rolesNamespace` `https://instore.app/roles` (the claim the Action sets). Options: `--issuer` (see below), `--audience`, `--roles-claim`, `--roles-namespace`, `--no-roles-namespace`.
 
+Without `--authority` and `--client-id`, as in [express setup](./express-setup.md), the file gets an empty `authority` and `clientId` for the user to fill in with the secret, so it can be written before the Auth0 application exists. Its `issuer` is the audience value, and `check` fills `jwksUri` (and an emptied `issuer`) from Auth0.
+
 Then the user adds the **Client Secret** to that file, in their own editor, as the value of `"clientSecret"`. The client secret is never asked for in the chat and never printed by a script. The file is readable by the user only and git-ignored.
 
 A working configuration has this shape, with `issuer` set to the same value as `audience`:

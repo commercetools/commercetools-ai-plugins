@@ -22,41 +22,20 @@ export const INSTORE_REGIONS = [
 // requests tokens for) and the InStore API.
 export const POS_REGIONS = [...INSTORE_REGIONS, "us-east-2.aws"];
 
-// Hosts outside production are not public. A source-only file next to this one
-// lists them by region as the domain that replaces commercetools.com; it is
-// never published, so a public install offers production only.
-const OTHER_ENVIRONMENTS_FILE = path.join(SKILL_DIR, "scripts", "lib", ".instore-environments.json");
-
-function otherEnvironments() {
-  try {
-    return JSON.parse(fs.readFileSync(OTHER_ENVIRONMENTS_FILE, "utf8"));
-  } catch {
-    return {};
-  }
-}
-
-// The InStore environments this install can reach, each with its regions.
-export function instoreEnvironments() {
-  return { production: POS_REGIONS, ...Object.fromEntries(Object.entries(otherEnvironments()).map(([env, byRegion]) => [env, Object.keys(byRegion)])) };
-}
-
-// Every InStore host of an environment and region, or null where InStore is not
-// hosted. With a Project key, the hosts saved by instore-login.mjs win: they are
-// the environment and region the user chose, which can differ from the Project's.
-export function instoreHosts(region, { environment = "production", projectKey } = {}) {
+// Every InStore host of a region, or null where InStore is not hosted. With a Project
+// key, the region instore-login.mjs saved wins: it is the one the user chose, which can
+// differ from the Project's.
+export function instoreHosts(region, { projectKey } = {}) {
   if (projectKey) {
     const saved = readInstoreSession(projectKey);
     if (saved?.hosts) return saved.hosts;
   }
-  let domain = null;
-  if (environment === "production") domain = POS_REGIONS.includes(region) ? "commercetools.com" : null;
-  else domain = otherEnvironments()[environment]?.[region] ?? null;
-  if (!domain) return null;
+  if (!POS_REGIONS.includes(region)) return null;
   return {
-    pos: `https://app.instore-pos.${region}.${domain}`,
-    backend: `https://instore-bff.${region}.${domain}`,
-    api: `https://api.instore.${region}.${domain}`,
-    center: environment === "production" ? instoreCenterUrl(region) : `https://center.instore.${region}.${domain}`,
+    pos: `https://app.instore-pos.${region}.commercetools.com`,
+    backend: `https://instore-bff.${region}.commercetools.com`,
+    api: `https://api.instore.${region}.commercetools.com`,
+    center: instoreCenterUrl(region),
   };
 }
 
@@ -185,7 +164,7 @@ export function readSecretFile(file, flag) {
 }
 
 // Where instore-login.mjs keeps the InStore Center admin token (mode 600) and
-// the non-secret session: environment, region, hosts, client and tenant IDs.
+// the non-secret session: region, hosts, client and tenant IDs.
 // Both sit next to the API client's .env file.
 export const instoreTokenFile = (projectKey) => workFile(projectKey, "instore-token");
 export const instoreSessionFile = (projectKey) => workFile(projectKey, "instore-session.json");
@@ -211,11 +190,16 @@ export function readRefreshToken(projectKey) {
 }
 
 export function readInstoreSession(projectKey) {
+  let session;
   try {
-    return JSON.parse(fs.readFileSync(instoreSessionFile(projectKey), "utf8"));
+    session = JSON.parse(fs.readFileSync(instoreSessionFile(projectKey), "utf8"));
   } catch {
     return null;
   }
+  // A session saved for hosts other than the region's public ones is not used: the user
+  // signs in again.
+  const expected = POS_REGIONS.includes(session?.region) ? `https://api.instore.${session.region}.commercetools.com` : null;
+  return session?.hosts?.api === expected ? session : null;
 }
 
 export function writeInstoreSession(projectKey, session) {
@@ -245,15 +229,15 @@ const scriptPath = (name) => path.join(SKILL_DIR, "scripts", name);
 // `ask` is the AskUserQuestion input that carries the command. In Claude Code the
 // text the agent writes before a question is collapsed while the question is
 // open, so a command shown only in the message never reaches the user.
-export function instoreLoginCommand(projectKey, region, environment) {
-  const command = `cd ${shellQuote(process.cwd())} && node ${shellQuote(scriptPath("instore-login.mjs"))} --project-key ${shellQuote(projectKey)} --region ${shellQuote(region)} --environment ${shellQuote(environment)}`;
+export function instoreLoginCommand(projectKey, region) {
+  const command = `cd ${shellQuote(process.cwd())} && node ${shellQuote(scriptPath("instore-login.mjs"))} --project-key ${shellQuote(projectKey)} --region ${shellQuote(region)}`;
   return {
     command,
     runIn: "The user's own terminal (a new Terminal window), not through the agent and not with !: it asks for the InStore Center username and password. The command changes into the right directory itself.",
     ask: {
       questions: [{
         header: "Sign in",
-        question: `Sign in to InStore ${environment} (${region}) in your own terminal, not in this chat: it asks for your InStore Center username and password. Copy and run:\n\n${command}\n\nSigned in, or stuck?`,
+        question: `Sign in to InStore (${region}) in your own terminal, not in this chat: it asks for your InStore Center username and password. Copy and run:\n\n${command}\n\nSigned in, or stuck?`,
         multiSelect: false,
         options: [
           {
@@ -277,22 +261,20 @@ export const LOGIN_NEXT = "The user signs in in their own terminal. Ask with the
 
 // The sign-in the user runs in their own terminal, as `login` (an absolute path
 // with every value filled in, so the agent shows it as printed) and the `next`
-// that says so. The stored session's environment and region win: they are the
-// ones the user picked. With no session, a region given and only production
-// reachable, it is production in that region. Otherwise there is no command
-// yet, and `next` sends the agent to instore-urls.mjs to ask for the choice.
-export function instoreSignIn(projectKey, { region, environment } = {}) {
+// that says so. The stored session's region wins: it is the one the user picked.
+// With neither a session nor a region there is no command yet, and `next` sends
+// the agent to instore-urls.mjs to ask for the region.
+export function instoreSignIn(projectKey, { region } = {}) {
   const session = readInstoreSession(projectKey);
-  const env = session?.environment ?? environment ?? (Object.keys(instoreEnvironments()).length === 1 ? "production" : null);
   const reg = session?.region ?? region;
-  if (env && reg && instoreHosts(reg, { environment: env })) {
+  if (reg && instoreHosts(reg)) {
     return {
-      login: instoreLoginCommand(projectKey, reg, env),
+      login: instoreLoginCommand(projectKey, reg),
       next: LOGIN_NEXT + " On \"Signed in\", run this command again." +
-        (session ? "" : ` No InStore session is stored, so this is ${env} in ${reg}, the region passed: if the user said the tenant is in another region or environment, get the command from node ${shellQuote(scriptPath("instore-urls.mjs"))} instead.`),
+        (session ? "" : ` No InStore session is stored, so this is ${reg}, the region passed: if the user said the tenant is in another region, get the command from node ${shellQuote(scriptPath("instore-urls.mjs"))} instead.`),
     };
   }
   return {
-    next: `Run node ${shellQuote(scriptPath("instore-urls.mjs"))} to list the InStore environments and regions, use the AskUserQuestion tool to ask which one the tenant is in, then run it again with --region, --environment and --project-key ${shellQuote(projectKey)}, and show the user its login.command as that run's next says.`,
+    next: `Run node ${shellQuote(scriptPath("instore-urls.mjs"))} to list the InStore regions, use the AskUserQuestion tool to ask which one the tenant is in, then run it again with --region and --project-key ${shellQuote(projectKey)}, and show the user its login.command as that run's next says.`,
   };
 }

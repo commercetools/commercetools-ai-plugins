@@ -34,7 +34,7 @@ metadata:
 
 ## Pattern 1: Scaffold with the Connect CLI
 
-Do not hand-roll the project. The [Connect CLI](https://docs.commercetools.com/connect/cli) (`@commercetools/cli`) generates the canonical structure, scripts, tsconfig, lint/test config, and a working app skeleton — the same shape the platform expects.
+Do not hand-roll the project. The [Connect CLI](https://docs.commercetools.com/dev-tooling/cli/connect.md) (`@commercetools/cli`) generates the canonical structure, scripts, tsconfig, lint/test config, and a working app skeleton — the same shape the platform expects.
 
 **Follow the [connect-cli.md](./connect-cli.md) reference** ([Step 2 — Scaffold](./connect-cli.md#step-2-scaffold-the-connector)) for the full install → `auth login` → `connect init` (template) → version-pin → local-dev → ship sequence.
 
@@ -127,7 +127,7 @@ Decision-relevant notes: secrets go in `securedConfiguration` (never `standardCo
 
 ## Pattern 6: Fail-fast environment validation
 
-Connect apps are **stateless** (no shared filesystem, no session storage — [best practices](https://docs.commercetools.com/connect/best-practices)); all config arrives as env vars and must be validated once at startup so a bad deploy fails visibly, not mid-request.
+Connect apps are **stateless** (no shared filesystem, no session storage — [best practices](https://docs.commercetools.com/connect/best-practices.md)); all config arrives as env vars and must be validated once at startup so a bad deploy fails visibly, not mid-request.
 
 **INCORRECT:** `const key = process.env.EXTERNAL_API_KEY!;` deep in a handler — undefined → cryptic 500 in production, and `!` hides it.
 
@@ -158,7 +158,7 @@ const dto = toExternalOrder(order);                     // map in shared/src/map
 
 ## Local development with the CLI
 
-Run everything through the CLI so local behavior matches the platform — `commercetools connect application build | start | test` and `commercetools connect validate`. Exact commands and flags: [connect-cli.md Step 4](./connect-cli.md#step-4-develop-and-test-locally) and the [Connect CLI docs](https://docs.commercetools.com/connect/cli). The generated `package.json` also exposes `npm run build|start|start:dev|test` and `connector:post-deploy`/`connector:pre-undeploy`; the CLI wraps the same lifecycle in the platform's environment.
+Run everything through the CLI so local behavior matches the platform — `commercetools connect application build | start | test` and `commercetools connect validate`. Exact commands and flags: [connect-cli.md Step 4](./connect-cli.md#step-4-develop-and-test-locally) and the [Connect CLI docs](https://docs.commercetools.com/dev-tooling/cli/connect.md). The generated `package.json` also exposes `npm run build|start|start:dev|test` and `connector:post-deploy`/`connector:pre-undeploy`; the CLI wraps the same lifecycle in the platform's environment.
 
 ---
 

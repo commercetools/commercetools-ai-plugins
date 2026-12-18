@@ -41,6 +41,6 @@ This means rather than one complex predicate, they created per-warehouse shippin
 
 ## Useful Links
 
-- https://docs.commercetools.com/api/projects/predicates
-- https://docs.commercetools.com/api/projects/shippingMethods#get-shippingmethod
-- Get matching ShippingMethods for a Cart (the canonical predicate-evaluated lookup): https://docs.commercetools.com/api/projects/shippingMethods#get-matching-shipping-methods (`/shipping-methods/matching-cart`)
+- https://docs.commercetools.com/api/projects/predicates.md
+- https://docs.commercetools.com/api/projects/shippingMethods.md#get-shippingmethod
+- Get matching ShippingMethods for a Cart (the canonical predicate-evaluated lookup): https://docs.commercetools.com/api/projects/shippingMethods.md#get-matching-shipping-methods (`/shipping-methods/matching-cart`)

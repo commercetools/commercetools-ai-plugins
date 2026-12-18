@@ -1,12 +1,12 @@
 # HighPrecisionMoney
 
-Documentation: https://docs.commercetools.com/api/types#highprecisionmoney
+Documentation: https://docs.commercetools.com/api/types.md#highprecisionmoney
 
 ## When to use (and when not to)
 
 HighPrecision Money provides greater decimal precision than the BaseMoney type. Allowing for non-traditional currencies (for example, Crypto Currencies) as well as product pricing (for example, Gasoline).
 
-Usage documentation: https://docs.commercetools.com/api/types#moneytype
+Usage documentation: https://docs.commercetools.com/api/types.md#moneytype
 
 Introducing HighPrecisionMoney into a project can add risk and complexity. The business value of supporting HighPrecisionMoney should be evaluated against this risk and complexity, including:
 

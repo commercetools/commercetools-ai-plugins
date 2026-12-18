@@ -11,7 +11,8 @@
 //   apply   shows the request that sets the configuration on the tenant; with
 //           --confirmed, sends it
 //
-// Read-only except `apply --confirmed`. The IdP client secret and the InStore
+// Changes nothing remote except `apply --confirmed`. Locally, init writes the configuration
+// file, and check fills an empty jwksUri in it from the provider. The IdP client secret and the InStore
 // admin token are redacted from every output.
 
 import fs from "node:fs";
@@ -56,8 +57,11 @@ Options:
   --tenant-id <id>             InStore tenant ID (Environment > Integration Settings).
   --location-id <id>           With urls: also print the POS URL for this location.
   --workstation-id <id>        With urls: workstation in the POS URL (default 01).
-  --authority <url>            init: the Auth0 domain, e.g. https://<tenant>.us.auth0.com.
-  --client-id <id>             init: client ID of the provider's POS application.
+  --authority <url>            init: the Auth0 domain, e.g. https://<tenant>.us.auth0.com. Left out,
+                               the file gets an empty authority (and jwksUri) for the user to fill in,
+                               and the audience as issuer; check then fills jwksUri from the provider.
+  --client-id <id>             init: client ID of the provider's POS application. Left out, the
+                               file gets an empty clientId for the user to fill in.
   --audience <url>             init: API identifier the tokens are issued for
                                (default: the region's InStore API identifier).
   --roles-claim <name>         init: claim holding the roles (default roles).
@@ -98,9 +102,6 @@ try {
   if (!COMMANDS.includes(command)) throw new UsageError(`First argument must be one of ${COMMANDS.join(", ")}`);
   if (!["roles", "urls"].includes(command) && !resolveTarget(flags).projectKey) {
     throw new UsageError(`${command} needs --project-key`);
-  }
-  if (command === "init" && (!flags.authority || !flags["client-id"])) {
-    throw new UsageError("init needs --authority and --client-id from the identity provider's POS application");
   }
   if (command === "apply" && !flags["tenant-id"]) throw new UsageError("apply needs --tenant-id");
 } catch (err) {
@@ -183,7 +184,10 @@ if (command === "urls") {
   result.api = { "Identifier (audience)": expectedAudience, "Signing Algorithm": "RS256" };
   result.rolesClaim = "https://instore.app/roles";
   if (tenantId && flags["location-id"]) {
-    result.posUrl = `${hosts.pos}/${tenantId}/${flags["location-id"]}/${flags["workstation-id"] ?? "01"}/`;
+    const workstationId = flags["workstation-id"] ?? "01";
+    result.posUrl = `${hosts.pos}/${tenantId}/${flags["location-id"]}/${workstationId}/`;
+    if (!/^\d{3}$/.test(flags["location-id"])) checks.push(check("location-id", "warn", `Location IDs are usually three digits, like 001; ${flags["location-id"]} is not.`));
+    if (!/^\d{2}$/.test(workstationId)) checks.push(check("workstation-id", "warn", `Workstation IDs are two digits, like 01; ${workstationId} is not.`));
   }
   checks.push(check("region", "pass", `InStore POS hosted in ${region}`));
   result.ok = true;
@@ -199,21 +203,25 @@ if (command === "init") {
     checks.push(check("config-file", "fail", `${configPath} exists. It may hold the client secret the user added; rerun with --replace only if they want it rewritten.`));
     finish(result, secrets);
   }
-  const authority = withSlash(flags.authority);
-  const discovery = await discover(authority);
+  const authority = flags.authority ? withSlash(flags.authority) : "";
+  const discovery = authority ? await discover(authority) : null;
   // Without the discovery document the file would be incomplete, and with --replace it would
   // overwrite a working one and its client secret: leave the file as it is.
-  if (!discovery) finish(result, secrets);
+  if (authority && !discovery) finish(result, secrets);
   const audience = flags.audience ?? expectedAudience;
   const config = {
     type: "auth0",
     authority,
-    clientId: flags["client-id"],
-    issuer: flags.issuer === "audience" ? audience : flags.issuer ?? discovery?.issuer ?? authority,
+    clientId: flags["client-id"] ?? "",
+    // Filled in by the user, in their own editor.
+    clientSecret: "",
+    // Without an authority there is no discovery document: the audience is the issuer a
+    // working InStore tenant uses.
+    issuer: flags.issuer === "audience" || (!authority && !flags.issuer) ? audience : flags.issuer ?? discovery?.issuer ?? authority,
     audience,
     redirectUri: expectedRedirect,
     scope: DEFAULT_SCOPE,
-    ...(discovery?.jwks_uri ? { jwksUri: discovery.jwks_uri } : {}),
+    ...(discovery?.jwks_uri ? { jwksUri: discovery.jwks_uri } : authority ? {} : { jwksUri: "" }),
     rolesClaim: flags["roles-claim"] ?? "roles",
     ...(flags["no-roles-namespace"] ? {} : { rolesNamespace: flags["roles-namespace"] ?? "https://instore.app" }),
   };
@@ -221,8 +229,10 @@ if (command === "init") {
   result.config = configPath;
   result.values = config;
   result.ok = checks.every((c) => c.status !== "fail");
+  const toFill = [!authority && '"authority" (the Auth0 domain, such as https://<tenant>.us.auth0.com)', !flags["client-id"] && '"clientId"', '"clientSecret"'].filter(Boolean);
+  result.toFill = toFill;
   result.next = result.ok
-    ? `Wrote ${configPath}. The user adds the Auth0 application's Client Secret to that file as "clientSecret", in their own editor, and never pastes it into the chat. Then run check, ideally with --token-file holding a test user's access token.`
+    ? `Wrote ${configPath}. The user fills in ${toFill.join(", ")} from the Auth0 application, in their own editor, and never pastes the secret into the chat. Then run check, ideally with --token-file holding a test user's access token.`
     : "Fix the failed checks and rerun init.";
   finish(result, secrets);
 }
@@ -405,6 +415,20 @@ async function validate(cfg) {
   if (!cfg.authority) return;
   const doc = await discover(withSlash(cfg.authority));
   if (!doc) return;
+  // A file written without --authority, or edited by hand, can have an empty jwksUri or issuer:
+  // fill them from the provider, keeping every other value, the client secret included.
+  const filled = [];
+  if (!cfg.jwksUri && doc.jwks_uri) { cfg.jwksUri = doc.jwks_uri; filled.push(`jwksUri ${doc.jwks_uri}`); }
+  if (!cfg.issuer && doc.issuer) { cfg.issuer = doc.issuer; filled.push(`issuer ${doc.issuer}`); }
+  if (filled.length) {
+    writePrivateFile(configPath, `${JSON.stringify(cfg, null, 2)}\n`);
+    checks.push(check("filled", "pass", `Empty values set from the provider: ${filled.join(", ")}.`));
+    const i = checks.findIndex((c) => c.id === "required-fields");
+    const missing = ["authority", "clientId", "issuer", "audience", "redirectUri"].filter((k) => !cfg[k]);
+    checks[i] = missing.length
+      ? check("required-fields", "fail", `Missing ${missing.join(", ")}`)
+      : check("required-fields", "pass", "authority, clientId, issuer, audience and redirectUri set");
+  }
   checks.push(
     doc.issuer === cfg.issuer
       ? check("issuer", "pass", "issuer matches the provider")

@@ -19,7 +19,7 @@ metadata:
 
 A `job` application runs on a cron schedule (or on-demand) against a Connect-provisioned scheduler. Use it for lightweight reconciliation and cleanup — work that isn't triggered by a single event or API call.
 
-**Not for heavy bulk/batch processing.** A job container is capped at **2 CPU / 4 GB** ([Connect best practices](https://docs.commercetools.com/connect/best-practices)), and commercetools explicitly advises against using job applications for "bulk or batch operations that demand more extensive processing or high memory." Bulk import/export is fine only when it's small and low-complexity (modest record counts, streaming rather than buffering, no large in-memory aggregation). For memory- or CPU-intensive bulk work, offload to a dedicated pipeline or external batch service and have the job orchestrate or trigger it instead of doing the heavy processing in-container.
+**Not for heavy bulk/batch processing.** A job container is capped at **2 CPU / 4 GB** ([Connect best practices](https://docs.commercetools.com/connect/best-practices.md)), and commercetools explicitly advises against using job applications for "bulk or batch operations that demand more extensive processing or high memory." Bulk import/export is fine only when it's small and low-complexity (modest record counts, streaming rather than buffering, no large in-memory aggregation). For memory- or CPU-intensive bulk work, offload to a dedicated pipeline or external batch service and have the job orchestrate or trigger it instead of doing the heavy processing in-container.
 
 ## Table of Contents
 - [Contract facts (verified)](#contract-facts-verified)

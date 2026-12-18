@@ -51,7 +51,7 @@ The architecture is downstream of a handful of answers ([docs: Plan your product
 3. **Direction — one-way or bi-directional?** One-way (PIM → commercetools) is the simple, recommended default. Bi-directional means defining which attributes sync back and how conflicts resolve — flag it as expensive.
 4. **Is product data editable in the Merchant Center?** If product managers edit in commercetools, decide which attributes are read-only from the PIM (enforce with an [AttributeGroup](https://docs.commercetools.com/api/projects/attribute-groups.md) so externally-owned fields can't be hand-edited).
 5. **Cadence — full vs incremental, event-driven vs bulk?** Initial load and periodic refresh are *full/bulk*; time-critical fixes are *incremental*. Real-time correctness → *event-driven*; large nightly volumes → *bulk/scheduled*. → drives `job` vs `service`-webhook (Step 4).
-6. **Volume and locales.** Catalog size (drives Import API vs HTTP API) and which locales/currencies/channels are in scope (drives localization mapping).
+6. **Volume and locales.** Catalog size (drives Import API vs commerce platform APIs) and which locales/currencies/channels are in scope (drives localization mapping).
 7. **What to sync, and what NOT to.** Product Types, products/variants, categories, media, prices, inventory — and explicitly what to leave behind. Not every PIM attribute belongs in commercetools; map only commerce-relevant data.
 8. **Price and inventory ownership.** Even if they come from the same system, treat them as *separate* integrations (they update far more often than content) — confirm where they originate.
 9. **Anything special? (always ask — open-ended)** Reference entities / related products, measurement-unit conversion, variant/family modeling quirks, publish/staging rules, channel- or store-specific catalogs (Product Selections / Product Tailoring), approval workflows, GDPR/PII in product data. Capture each as its own requirement line; don't force it into a slot above.
@@ -65,7 +65,7 @@ Lead with what already exists. Don't answer from memory — the [Connect marketp
 1. **Public connector covers it** (and is Connect-deployable) → install + configure. Don't build. (Deploying a public connector: [`deployment-installation.md`](../../../commercetools-connect/references/deployment-installation.md) in the commercetools-connect skill.)
 2. **Right PIM, gap looks like a capability** → prove it isn't **config / attribute mapping** first. Most "missing" behavior on a supported PIM (which attributes map where, locale/channel selection, category mapping) is configuration, not missing code → back to rung 1.
 3. **Right PIM, genuine gap config can't close** → **fork/extend the public connector** and deploy it as an Organization connector — you keep the working sync engine and change only the delta. → [build-connector.md](./build-connector.md), hand off to [commercetools-connect](../../../commercetools-connect/SKILL.md).
-4. **No public connector for the PIM at all** → **build one** using the connect skill's `service` (inbound webhook) and/or `job` patterns, ingesting via the Import API or HTTP API. → [build-connector.md](./build-connector.md).
+4. **No public connector for the PIM at all** → **build one** using the connect skill's `service` (inbound webhook) and/or `job` patterns, ingesting via the Import API or commerce platform APIs. → [build-connector.md](./build-connector.md).
 
 Full procedure and the dimension-by-dimension fit table: [connector-selection.md](./connector-selection.md). Record the decision, the rung, and the version in the requirements block.
 
@@ -79,7 +79,7 @@ Whether you configure a public connector or build one, the make-or-break work is
 
 ### Step 4 — If building/forking: sync architecture
 
-Pick the Connect application shape from the cadence in Step 1 (event-driven webhook `service`, scheduled `job`, or both) and the ingestion API from volume (Import API for bulk/async, HTTP API for real-time), then make every write idempotent. This is [build-connector.md](./build-connector.md); it hands the type-agnostic build contracts (service/job semantics, security, testing, deploy) back to the [commercetools-connect](../../../commercetools-connect/SKILL.md) skill.
+Pick the Connect application shape from the cadence in Step 1 (event-driven webhook `service`, scheduled `job`, or both) and the ingestion API from volume (Import API for bulk/async, commerce platform APIs for real-time), then make every write idempotent. This is [build-connector.md](./build-connector.md); it hands the type-agnostic build contracts (service/job semantics, security, testing, deploy) back to the [commercetools-connect](../../../commercetools-connect/SKILL.md) skill.
 
 ### Step 5 — Verify the sync
 
@@ -93,7 +93,7 @@ Do this safely: test the mapping with pure unit tests first, then run a **bounde
 |---|---|
 | **Is a public connector enough?**: live marketplace check, named PIM connectors, fit dimensions, the configure/fork/build ladder | [connector-selection.md](./connector-selection.md) |
 | **Data mapping (the substance)**: Product Type strategy, attribute mapping, localization, categories, media, price/inventory separation, keys & idempotency, source-of-truth | [data-mapping.md](./data-mapping.md) |
-| **Build or fork a connector**: Import API vs HTTP API, `service` webhook vs `job` (vs both), full vs incremental, idempotent upsert, dependency resolution, delete handling | [build-connector.md](./build-connector.md) |
+| **Build or fork a connector**: Import API vs commerce platform APIs, `service` webhook vs `job` (vs both), full vs incremental, idempotent upsert, dependency resolution, delete handling | [build-connector.md](./build-connector.md) |
 | **Testing & safely running a sync**: pure mapping unit tests, then a bounded sandbox-only live run with pre-flight item count, catalog-size gate, and idempotency re-run | [testing.md](./testing.md) |
 | Deploy/install a public or custom connector; regions; certification | [`commercetools-connect` → deployment-installation.md](../../../commercetools-connect/references/deployment-installation.md) |
 | Inbound webhook auth, least-privilege scopes, secured config | [`commercetools-connect` → security.md](../../../commercetools-connect/references/security.md) |

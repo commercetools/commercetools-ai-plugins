@@ -203,7 +203,7 @@ return res.status(200).json({ actions });
 
 - **Success, no changes:** `200`/`201`, empty body (or empty `actions`).
 - **Updates:** `200`/`201` with `{ "actions": [ ... ] }` — up to 100 actions, each a valid update action for that resource type. Return well-formed, domain-correct actions (e.g. for external tax on a cart: `changeTaxMode` → `ExternalAmount`, then `setLineItemTaxAmount` / `setCartTotalTax`).
-- **Validation failure:** `400` with `{ "errors": [{ "code": "InvalidInput", "message": "..." }] }` — `code` must be a [known error code](https://docs.commercetools.com/api/errors); optional `localizedMessage`, `extensionExtraInfo`.
+- **Validation failure:** `400` with `{ "errors": [{ "code": "InvalidInput", "message": "..." }] }` — `code` must be a [known error code](https://docs.commercetools.com/api/errors.md); optional `localizedMessage`, `extensionExtraInfo`.
 
 ## Pattern 7: Inbound webhook mode (external system → commercetools)
 
@@ -245,7 +245,7 @@ router.post('/products', verifyInbound, async (req, res) => {
   }
 });
 ```
-Map the external model to the commercetools draft in `shared/src/mappers` ([project-structure.md](./project-structure.md)). Use the external system's stable identifier as the commercetools `key` so upserts are deterministic. Consider the [Import API](https://docs.commercetools.com/api/import-export/overview) for high-volume bulk loads instead of one call per item.
+Map the external model to the commercetools draft in `shared/src/mappers` ([project-structure.md](./project-structure.md)). Use the external system's stable identifier as the commercetools `key` so upserts are deterministic. Consider the [Import API](https://docs.commercetools.com/api/import-export/overview.md) for high-volume bulk loads instead of one call per item.
 
 ---
 

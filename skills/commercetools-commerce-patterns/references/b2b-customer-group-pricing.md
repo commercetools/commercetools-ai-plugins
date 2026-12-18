@@ -28,7 +28,7 @@ These parameters are also known as **price selection criteria**.
 
 ### 1. Product Projections
 
-If currency and additional price selection parameters are passed in a Product Projection API request, the platform applies price selection logic and returns the matching price for each product/variant. See the official docs: [Price Selection](https://docs.commercetools.com/api/pricing-and-discounts-overview#price-selection).
+If currency and additional price selection parameters are passed in a Product Projection API request, the platform applies price selection logic and returns the matching price for each product/variant. See the official docs: [Price Selection](https://docs.commercetools.com/api/pricing-and-discounts-overview.md#price-selection).
 
 ### 2. Cart Line Items
 
@@ -37,7 +37,7 @@ When `addLineItem` is called on a cart, the platform uses the cart's own price s
 - The relevant price selection parameters must be set **on the cart** before or at the time line items are added.
 - The Customer Group is typically derived from the customer's profile and propagated to the cart automatically, but it can also be set explicitly.
 
-Reference: [Carts API](https://docs.commercetools.com/api/projects/carts)
+Reference: [Carts API](https://docs.commercetools.com/api/projects/carts.md)
 
 ### 3. Fallback / Default Price
 

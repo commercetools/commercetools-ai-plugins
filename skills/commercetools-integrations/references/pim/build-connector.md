@@ -1,9 +1,9 @@
 ---
 name: pim-build-connector
-description: Build or fork a custom commercetools PIM connector — choose the ingestion API (Import API for bulk/async vs HTTP API for real-time), the Connect application shape (service inbound webhook, job, or both), full vs incremental sync, idempotent upsert, dependency resolution, and delete handling. Hands the type-agnostic build contracts back to commercetools-connect.
+description: Build or fork a custom commercetools PIM connector — choose the ingestion API (Import API for bulk/async vs commerce platform APIs for real-time), the Connect application shape (service inbound webhook, job, or both), full vs incremental sync, idempotent upsert, dependency resolution, and delete handling. Hands the type-agnostic build contracts back to commercetools-connect.
 when_to_use:
   - "Building a PIM → commercetools connector from scratch, or forking a public one to extend it"
-  - "Choosing between the Import API and the HTTP API, and between a service webhook and a job, for a product sync"
+  - "Choosing between the Import API and the commerce platform APIs, and between a service webhook and a job, for a product sync"
 metadata:
   contentType: REFERENCE
   area:
@@ -31,7 +31,7 @@ commercetools offers two ways to write product data ([docs: choose your approach
 | Watch out | Reference resolution ≠ data validity (SKU uniqueness etc. still checked by the commerce API); poll operations to a terminal state | You resolve references and ordering yourself; rate limits under high volume |
 | Reference | [Import API overview](https://docs.commercetools.com/api/import-export/overview.md), [best practices](https://docs.commercetools.com/api/import-export/best-practices.md) | [Products API](https://docs.commercetools.com/api/projects/products.md), [product drafts / import endpoints](https://docs.commercetools.com/api/import-export/best-practices.md#choose-the-right-product-import-endpoint) |
 
-Common answer: **Import API for the bulk/initial/nightly path, HTTP API for the real-time event path** — many connectors use both. Match the choice to volume and cadence, not habit.
+Common answer: **Import API for the bulk/initial/nightly path, commerce platform APIs for the real-time event path** — many connectors use both. Match the choice to volume and cadence, not habit.
 
 ## Decision 2 — Which Connect application shape?
 
@@ -59,7 +59,7 @@ A robust connector does **both**: incremental for freshness, a scheduled full re
 
 ## Idempotency (non-negotiable)
 
-Every write is an **upsert by the stable `key`** from [data mapping Principle 7](./data-mapping.md) — create if absent, update if present. This is what makes the connector safe under the realities of both shapes: a webhook redelivered at-least-once, two job runs overlapping, a full re-import over existing data. Never blind-create (duplicates) and never full-overwrite another source's attributes (clobbering). On the HTTP API, upsert = get-by-key-then-update-actions or create; on the Import API, submitting the same `key` updates in place. State the idempotency strategy in one sentence before writing the handler — if you can't, you're not ready.
+Every write is an **upsert by the stable `key`** from [data mapping Principle 7](./data-mapping.md) — create if absent, update if present. This is what makes the connector safe under the realities of both shapes: a webhook redelivered at-least-once, two job runs overlapping, a full re-import over existing data. Never blind-create (duplicates) and never full-overwrite another source's attributes (clobbering). On the commerce platform APIs, upsert = get-by-key-then-update-actions or create; on the Import API, submitting the same `key` updates in place. State the idempotency strategy in one sentence before writing the handler — if you can't, you're not ready.
 
 ## Delete / unpublish handling
 
@@ -76,7 +76,7 @@ The rest is type-agnostic and lives in the [commercetools-connect](../../../comm
 - `connect.yaml` at the repo root, documented envelope keys only; scaffold/validate with the Connect CLI → [connect-cli.md](../../../commercetools-connect/references/connect-cli.md); deploy/stage/publish → [deployment-installation.md](../../../commercetools-connect/references/deployment-installation.md)
 
 ## Checklist
-- [ ] Ingestion API chosen per volume/cadence (Import API bulk, HTTP API real-time; often both)
+- [ ] Ingestion API chosen per volume/cadence (Import API bulk, commerce platform APIs real-time; often both)
 - [ ] Application shape matches the cadence (`service` webhook, `job`, or both; `event` only for bi-directional write-back)
 - [ ] Full and incremental strategy decided; incremental has real change detection (or a documented fallback)
 - [ ] Every write is an upsert by stable key; idempotency strategy stated in one sentence

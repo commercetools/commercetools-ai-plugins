@@ -89,14 +89,14 @@ Shared logic (SDK client, validators, mappers) goes in a `shared/` workspace bot
 
 ## Pattern 5: Is Connect the right fit? (best practices)
 
-Before committing, check the connector against the platform's [best practices](https://docs.commercetools.com/connect/best-practices) — chiefly that it stays **stateless** ([project-structure.md](./project-structure.md), [event-applications.md](./event-applications.md)), keeps a **narrow single responsibility**, and **fits the serverless runtime envelope** (the timeouts in Patterns 2–3, plus autoscaling — no long-running processes, oversized batches, or heavy local storage).
+Before committing, check the connector against the platform's [best practices](https://docs.commercetools.com/connect/best-practices.md) — chiefly that it stays **stateless** ([project-structure.md](./project-structure.md), [event-applications.md](./event-applications.md)), keeps a **narrow single responsibility**, and **fits the serverless runtime envelope** (the timeouts in Patterns 2–3, plus autoscaling — no long-running processes, oversized batches, or heavy local storage).
 
 If a use case fails these, the answer may be "not a Connect app" — say so rather than forcing it.
 
 ---
 
 ## Checklist
-- [ ] Connector is stateless, single-responsibility, and fits the runtime timeouts ([best practices](https://docs.commercetools.com/connect/best-practices))
+- [ ] Connector is stateless, single-responsibility, and fits the runtime timeouts ([best practices](https://docs.commercetools.com/connect/best-practices.md))
 - [ ] Each application's type chosen by *invocation timing*, not domain
 - [ ] For every `service` API Extension: latency budget and fail-open/closed stance written down → [service-applications.md](./service-applications.md)
 - [ ] For every `service` inbound webhook: caller auth and idempotent-upsert strategy written down → [service-applications.md](./service-applications.md)

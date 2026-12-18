@@ -1,6 +1,6 @@
 # Business Unit Hierarchy
 
-See [commercetools B2B documentation](https://docs.commercetools.com/api/projects/business-units).
+See [commercetools B2B documentation](https://docs.commercetools.com/api/projects/business-units.md).
 
 ---
 

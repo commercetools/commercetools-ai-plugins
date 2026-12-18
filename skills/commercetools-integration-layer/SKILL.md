@@ -83,7 +83,7 @@ Approves, modifies, or blocks a commercetools write **before it is persisted**. 
 enforce a rule on a cart, order, or customer and reject a bad write; to stamp, derive, or
 correct a field as part of the write; or whenever the rule must hold for *every* write
 regardless of which client made it (storefront, Merchant Center, direct API client). It
-builds on the commercetools [API Extensions](https://docs.commercetools.com/api/projects/api-extensions)
+builds on the commercetools [API Extensions](https://docs.commercetools.com/api/projects/api-extensions.md)
 mechanism, but the Commerce Integration Layer hosts and registers the handler for you.
 
 Because it runs inside the write, it applies to **all consumers**: the platform-wide

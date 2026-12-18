@@ -9,7 +9,7 @@ metadata:
 
 `POST /{projectKey}/agents/intake/v1/responses` on `https://api.{region}.commercetools.com`. Reference: [Intake](https://docs.commercetools.com/api/projects/intake.md). Schema: `api-AgentResponsesSuccess` via `openApi-schemata.mjs`.
 
-Authenticate like any other HTTP API call for the Project. The client needs `manage_intake_agent:{projectKey}`. A `401` is `invalid_token`. A `403` is `insufficient_scope`. Both use [AuthErrorResponse](https://docs.commercetools.com/api/projects/intake.md#agentresponsesautherror), not the Intake error envelope.
+Authenticate like any other commerce platform API call for the Project. The client needs `manage_intake_agent:{projectKey}`. A `401` is `invalid_token`. A `403` is `insufficient_scope`. Both use [AuthErrorResponse](https://docs.commercetools.com/api/projects/intake.md#agentresponsesautherror), not the Intake error envelope.
 
 The call does extraction and catalog matching before it returns, so it is slow. The responses endpoint has no idempotency key. Persist the normalized request as queued work, acknowledge the webhook, then call. The sequence is in [Idempotency belongs to the adapter](#idempotency-belongs-to-the-adapter).
 

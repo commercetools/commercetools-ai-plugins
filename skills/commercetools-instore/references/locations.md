@@ -20,7 +20,7 @@ Run `instore-locations.mjs list --project-key <project-key>`. It reads every pag
 
 Ask one question per field group with the AskUserQuestion tool. The API calls the location key `key`; show it to the user as **locationId**.
 
-1. **locationId:** the user's own key, such as `003`. It must be unused (Step 1).
+1. **locationId:** three digits (`\d\d\d`), such as `003`: offer the next free one. It must be unused (Step 1). The POS URL carries it, next to a two-digit workstation ID.
 2. **Name and description:** both required.
 3. **Locale:** one of the tenant's supported languages. Offer them, with the tenant's base locale first.
 4. **Location type:** one of the four types, shown with their names:

@@ -3,7 +3,7 @@ name: erp-connector-contract
 description: "The runtime contract for each flow of a commercetools Connect ERP connector — order export, master-data inbound, inventory, customer and B2B account replication, invoice write-back — with the trigger, API, idempotency key, and ERP-down behavior per flow, the Connect runtime budgets that constrain ERP batch reality, and the pitfall catalog (connectivity, sync loops, stock drift, duplicate sales orders)."
 when_to_use:
   - "Designing or reviewing the per-flow runtime behavior of an ERP connector before writing code"
-  - "Deciding Import API vs HTTP API, event vs job, and the idempotency key for an ERP flow"
+  - "Deciding Import API vs commerce platform APIs, event vs job, and the idempotency key for an ERP flow"
   - "Debugging duplicate sales orders, stock drift, sync loops, or a stalled bulk import"
 metadata:
   contentType: REFERENCE
@@ -22,13 +22,13 @@ Read this before writing code. Each flow below is a separate application with it
 | Flow | Direction | Application | Trigger | Write API | Idempotency key |
 |---|---|---|---|---|---|
 | Order export | CT → ERP | `event` | `OrderCreated` (or a state Message) Subscription | ERP / middleware endpoint | `orderNumber` (or Order `id`) |
-| Order document write-back | ERP → CT | `service` | middleware webhook | HTTP API update actions | ERP document number |
-| Product / classification inbound | ERP → CT | `job` (pull) or `service` (push) | schedule or webhook | Import API (bulk) / HTTP API (delta) | resource `key` |
-| Price inbound | ERP → CT | `job` or `service` | schedule or webhook | Import API / HTTP API | Standalone Price `key` (or variant `sku` + price scope) |
-| Inventory inbound | ERP → CT | `job` or `service` | frequent schedule or webhook | HTTP API (`InventoryEntry`) or Import API | `sku` + supply Channel |
+| Order document write-back | ERP → CT | `service` | middleware webhook | commerce platform APIs update actions | ERP document number |
+| Product / classification inbound | ERP → CT | `job` (pull) or `service` (push) | schedule or webhook | Import API (bulk) / commerce platform APIs (delta) | resource `key` |
+| Price inbound | ERP → CT | `job` or `service` | schedule or webhook | Import API / commerce platform APIs | Standalone Price `key` (or variant `sku` + price scope) |
+| Inventory inbound | ERP → CT | `job` or `service` | frequent schedule or webhook | commerce platform APIs (`InventoryEntry`) or Import API | `sku` + supply Channel |
 | B2C customer export | CT → ERP | `event` | `CustomerCreated` / `CustomerAddressChanged` | ERP / middleware | Customer `id` → ERP account id |
-| B2B account inbound | ERP → CT | `job` or `service` | schedule or webhook | HTTP API (Business Units, Associates) | Business Unit `key` |
-| Invoice / financial doc inbound | ERP → CT | `service` or `job` | webhook or schedule | HTTP API (Order Custom Fields) | invoice number |
+| B2B account inbound | ERP → CT | `job` or `service` | schedule or webhook | commerce platform APIs (Business Units, Associates) | Business Unit `key` |
+| Invoice / financial doc inbound | ERP → CT | `service` or `job` | webhook or schedule | commerce platform APIs (Order Custom Fields) | invoice number |
 
 The documented default directions per domain are in [Typical ERP data flows](https://docs.commercetools.com/guides/erp-integration.md) — confirm each with the user rather than adopting them silently.
 
@@ -53,14 +53,14 @@ Two shapes; pick by who initiates.
 - **Pull (`job`)** — the connector polls the ERP/middleware or picks up a file drop on a schedule. Use for nightly and hourly batches. The job request times out after **30 minutes**, so a full catalog load must chunk and checkpoint (store the cursor in a CustomObject) so the next run resumes rather than restarts.
 - **Push (`service`)** — the middleware calls your authenticated endpoint per change or per batch. Use for near-real-time deltas. The service request times out after 5 minutes: accept, validate, respond, and do long work asynchronously rather than holding the connection.
 
-**Import API vs HTTP API** — the decision that most affects throughput ([Choose the right API](https://docs.commercetools.com/guides/product-data-integrations.md#choose-the-right-api)):
+**Import API vs commerce platform APIs** — the decision that most affects throughput ([Choose the right API](https://docs.commercetools.com/guides/product-data-integrations.md#choose-the-right-api)):
 
 | Use | When | Notes |
 |---|---|---|
 | [Import API](https://docs.commercetools.com/api/import-export/overview.md) | Initial load, scheduled bulk refresh, multi-source data arriving out of order | Asynchronous; up to **20 resources per request**; automatic reference resolution holds unresolved operations for **48 hours**; status comes either from polling ImportOperations or from subscribing to [Import API Events](https://docs.commercetools.com/api/events.md) — pick one and say which (polling is simplest for a `job` that already runs on a schedule) |
-| HTTP API | Incremental deltas, small volumes, when you need immediate per-resource success/failure | Upsert by `key`: fetch, create on 404, else update with actions on the current `version`; you own retries, backoff, and concurrency |
+| commerce platform APIs | Incremental deltas, small volumes, when you need immediate per-resource success/failure | Upsert by `key`: fetch, create on 404, else update with actions on the current `version`; you own retries, backoff, and concurrency |
 
-In practice, both: Import API for the load and periodic refresh, HTTP API for event-driven deltas.
+In practice, both: Import API for the load and periodic refresh, commerce platform APIs for event-driven deltas.
 
 Contract:
 
@@ -138,7 +138,7 @@ Its own flow, at its own cadence, and the one where being wrong is visible to cu
 - [ ] One application per flow, with trigger, write API, and idempotency key written down per row of the flow table
 - [ ] Order export: re-fetches the Order, gated on the agreed business trigger, dedupes on both sides, writes `SyncInfo` or a Custom Field back
 - [ ] ERP-down behavior chosen and documented per flow (negative-ack retry vs ack + retry store) — never silent loss
-- [ ] Import API vs HTTP API chosen per domain with the volume reason stated; imports polled, never awaited
+- [ ] Import API vs commerce platform APIs chosen per domain with the volume reason stated; imports polled, never awaited
 - [ ] Deterministic `key`s on every imported resource; upserts, never blind-creates
 - [ ] Inventory: absolute quantities, locations mapped to supply Channels, buffer/threshold agreed with the user, reconcile job in place
 - [ ] Self-change filtering in place on every bidirectional-looking pair

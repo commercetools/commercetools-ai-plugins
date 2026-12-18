@@ -127,4 +127,4 @@ commercetools connect deployment delete --key <deployment-key>            # irre
 
 Deploy in the **same region as your project**. Redeploy (don't delete/recreate) for config changes — `postDeploy` re-runs, so registration must be idempotent.
 
-> Flag names and exact options can evolve — confirm with `commercetools connect <command> --help` and the [Connect CLI docs](https://docs.commercetools.com/connect/cli). Source of truth for platform behavior: [docs.commercetools.com/connect](https://docs.commercetools.com/connect).
+> Flag names and exact options can evolve — confirm with `commercetools connect <command> --help` and the [Connect CLI docs](https://docs.commercetools.com/dev-tooling/cli/connect.md). Source of truth for platform behavior: [docs.commercetools.com/connect](https://docs.commercetools.com/connect.md).

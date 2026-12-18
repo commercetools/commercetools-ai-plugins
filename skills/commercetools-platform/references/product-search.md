@@ -18,7 +18,7 @@ metadata:
 
 # Product Search API
 
-**Official docs:** https://docs.commercetools.com/api/projects/product-search
+**Official docs:** https://docs.commercetools.com/api/projects/product-search.md
 
 **Impact: HIGH — The Product Projection Search endpoint (`productProjections().search()`) is deprecated and lacks facets and proper variant matching. Always use the Product Search API, and fetch price and locale data through the GraphQL `productsSearch` query, not the deprecated `productProjectionParameters` option.**
 

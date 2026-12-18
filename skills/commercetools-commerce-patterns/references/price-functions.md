@@ -6,7 +6,7 @@ While you can build an external calculation and set it on the cart, it is possib
 
 ## Documentation
 
-- https://docs.commercetools.com/api/projects/carts#scoreshippingrateinputdraft
+- https://docs.commercetools.com/api/projects/carts.md#scoreshippingrateinputdraft
 
 ## Shipping Rate Control Setup
 

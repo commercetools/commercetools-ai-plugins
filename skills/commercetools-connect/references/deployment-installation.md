@@ -51,7 +51,7 @@ A connector progresses from staged code to an installable, published connector (
 | `preview`       | Test a `ConnectorStaged` during development | Requires `isPreviewable: true`. Delete when done; scales to zero.                                     |
 | `production`    | Live                                        | Only **published** connectors; project must not be a trial; warmed instances.                         |
 
-The flow, end to end: `auth login` → `connect validate` → `connectorstaged create` (register the private connector from your git repo) → `connectorstaged preview` (test; needs `isPreviewable`) → `connectorstaged publish` (so it can run in production) → `deployment create` (install into a project). The exact CLI commands and flags are in [connect-cli.md Step 5](./connect-cli.md#step-5-stage-preview-publish-and-deploy) and the [Connect CLI docs](https://docs.commercetools.com/connect/cli).
+The flow, end to end: `auth login` → `connect validate` → `connectorstaged create` (register the private connector from your git repo) → `connectorstaged preview` (test; needs `isPreviewable`) → `connectorstaged publish` (so it can run in production) → `deployment create` (install into a project). The exact CLI commands and flags are in [connect-cli.md Step 5](./connect-cli.md#step-5-stage-preview-publish-and-deploy) and the [Connect CLI docs](https://docs.commercetools.com/dev-tooling/cli/connect.md).
 
 After a successful deploy, Connect runs `postDeploy` ([lifecycle-scripts.md](./lifecycle-scripts.md)); deployment can take up to ~15 minutes. For a _public_ marketplace listing, add `connectorstaged certify` (Pattern 5).
 
@@ -80,7 +80,7 @@ A redeploy that reports `Deployed` but behaves exactly as before is almost alway
 
 If the new version fails to build or deploy, the **previously deployed code keeps serving**. That is deliberate — a bad release doesn't take the integration down — so "still running the old behavior" is the expected outcome of a failed update, not a symptom of a stuck deployment.
 
-**The CLI is not the only automation path, and often not the best one.** The `deployment`/`connectorstaged` commands have no machine-readable output flag, so a script built on them parses console text. Every one of them has a REST equivalent against `https://connect.{region}.commercetools.com`, using the same OAuth token as the core API — the command-by-command mapping is published at [CLI and Connect API mapping](https://docs.commercetools.com/connect/cli.md#cli-and-connect-api-mapping); read exact request shapes with `scripts/openApi-schemata.mjs --resource-name "connect-Deployment"` (and `connect-Connector`).
+**The CLI is not the only automation path, and often not the best one.** The `deployment`/`connectorstaged` commands have no machine-readable output flag, so a script built on them parses console text. Every one of them has a REST equivalent against `https://connect.{region}.commercetools.com`, using the same OAuth token as the core API — the command-by-command mapping is published at [Connect CLI](https://docs.commercetools.com/dev-tooling/cli/connect.md); read exact request shapes with `scripts/openApi-schemata.mjs --resource-name "connect-Deployment"` (and `connect-Connector`).
 
 What that mapping page doesn't give you, and what you need to script against it:
 

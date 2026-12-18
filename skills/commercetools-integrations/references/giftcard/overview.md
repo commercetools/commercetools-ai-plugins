@@ -13,7 +13,7 @@ metadata:
 
 This is the **gift card integration sub-area** of this skill: you want customers to pay with gift cards (or store credit / vouchers) at checkout, and you'll do it with a Connect connector that talks to a gift card management system. For the deep, type-agnostic build/publish/certify lifecycle and the production-readiness gate, that's the [commercetools-connect](../../../commercetools-connect/SKILL.md) skill; this sub-area owns the gift-card-specific shape end to end — from "is there a connector already?" through configuring, forking, or building one.
 
-A gift card Connector manages the communication between the merchant, [Checkout](https://docs.commercetools.com/checkout/), and the gift card management system, exposing gift cards as a **payment method** in the checkout flow ([Gift card Connectors](https://docs.commercetools.com/checkout/connectors-and-applications.md#gift-card-connectors)). It supports checking a card's **balance** in real time, **applying** its value toward the purchase, **partial payments** (the card covers part of the total and another payment method covers the rest), and **multiple gift cards** on one transaction.
+A gift card Connector manages the communication between the merchant, [Checkout](https://docs.commercetools.com/checkout.md), and the gift card management system, exposing gift cards as a **payment method** in the checkout flow ([Gift card Connectors](https://docs.commercetools.com/checkout/connectors-and-applications.md#gift-card-connectors)). It supports checking a card's **balance** in real time, **applying** its value toward the purchase, **partial payments** (the card covers part of the total and another payment method covers the rest), and **multiple gift cards** on one transaction.
 
 Like a payment connector, a gift card connector is **two applications** built from the [gift card integration template](https://github.com/commercetools/connect-giftcard-integration-template):
 
@@ -48,7 +48,7 @@ node "<this skill's directory>/scripts/docs-search.mjs" \
 Pass the commercetools project key and region (as in `api.{region}.commercetools.com`) only if already in your context; otherwise omit both. Never search files or ask the user for them.
 <!-- ct:docs-search:end -->
 
-(Run it from the `commercetools-integrations` skill root.) Use its output as primary grounding. Use this script rather than the commercetools Knowledge MCP tools while working in this skill; `https://docs.commercetools.com/checkout/connectors-and-applications` is good further reading.
+(Run it from the `commercetools-integrations` skill root.) Use its output as primary grounding. Use this script rather than the commercetools Knowledge MCP tools while working in this skill; `https://docs.commercetools.com/checkout/connectors-and-applications.md` is good further reading.
 
 ### Step 1 — Extract requirements (before any config or code)
 

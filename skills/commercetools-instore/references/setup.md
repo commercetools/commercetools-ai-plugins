@@ -22,11 +22,11 @@ Use the AskUserQuestion tool to check each one, one question at a time, before S
 
 ## Step 1: Sign in to the tenant
 
-1. Run `node <skill-dir>/scripts/instore-urls.mjs`. It lists the InStore environments and regions this install reaches. If it lists more than one environment, use the AskUserQuestion tool to ask which one the tenant is in. Then ask which region, offering the listed regions, the Project's region first.
-2. Run it again with the answers: `node <skill-dir>/scripts/instore-urls.mjs --region <region> --environment <environment> --project-key <project-key>`. Its `login.command` is the sign-in command with every value filled in, and it starts with a `cd` into your working directory, because the token is stored under `.commercetools-instore/<project-key>/` there, next to the API client's `.env` file. It has this form:
+1. Run `node <skill-dir>/scripts/instore-urls.mjs`. It lists the regions InStore is hosted in. Use the AskUserQuestion tool to ask which region the tenant is in, offering the listed regions, the Project's region first.
+2. Run it again with the answers: `node <skill-dir>/scripts/instore-urls.mjs --region <region> --project-key <project-key>`. Its `login.command` is the sign-in command with every value filled in, and it starts with a `cd` into your working directory, because the token is stored under `.commercetools-instore/<project-key>/` there, next to the API client's `.env` file. It has this form:
 
    ```bash
-   cd <working-directory> && node <skill-dir>/scripts/instore-login.mjs --project-key <project-key> --region <region> --environment <environment>
+   cd <working-directory> && node <skill-dir>/scripts/instore-login.mjs --project-key <project-key> --region <region>
    ```
 
    The user runs it in their own terminal, because it asks for their InStore Center username and password, and neither may reach the chat. In Claude Code, `!` does not work for it: the password prompt needs a real terminal. Ask with the AskUserQuestion tool, passing `login.ask` as is: the question and its options carry the command, so the user sees it while the question is open. The token is valid for a limited time; when a later run reports 401 or 403, it prints `login` again and the user signs in the same way.
@@ -97,7 +97,7 @@ It reads the client ID, secret, Auth URL, API URL and scopes from the file and t
 
 The tenant's Custom Fields tell InStore which product attributes and which Custom Fields of the Types from Step 4 hold its data ([Map Custom Fields](https://docs.commercetools.com/instore/implement-instore/integrate-with-instore/map-custom-fields.md)). InStore needs one product attribute on every Product Type, the barcodes the POS scans, with values on the Product Variants ([Custom Fields tab](https://docs.commercetools.com/instore/use-the-instore-center/environment.md#custom-fields-tab)).
 
-Read the Product Types through Commerce MCP, then use the AskUserQuestion tool to ask which attribute holds the barcodes. Offer the existing text attributes you found, and always one more option: "Create a new attribute: I will add `pos-id` to your Product Types". If the user picks an attribute that no Product Type has, or the new one, say plainly that you will create it:
+In [express setup](./express-setup.md), the accepted defaults already chose the attribute: do not ask. Otherwise, read the Product Types through Commerce MCP, then use the AskUserQuestion tool to ask which attribute holds the barcodes. Offer the existing text attributes you found, and always one more option: "Create a new attribute: I will add `pos-id` to your Product Types". If the user picks an attribute that no Product Type has, or the new one, say plainly that you will create it:
 
 - It is a plain **text** attribute: not localized, and not a set. It is not required and is searchable, with a label in a Project language, and it is added to every Product Type that lacks it.
 - Show the attribute definition and the Product Types it will be added to, and use the AskUserQuestion tool to get an explicit yes. Then send one update per Product Type through Commerce MCP and read them back.
@@ -120,7 +120,7 @@ The InStore docs say to change this tab only when the commercetools representati
 node <skill-dir>/scripts/instore-tenant.mjs integration-settings --project-key <project-key>
 ```
 
-It plans the tab's required values for the tenant's environment and region, and leaves values that are already set as they are.
+It plans the tab's required values for the tenant's region, and leaves values that are already set as they are.
 
 - **Every `from` is `null`** (the tab is empty): use the AskUserQuestion tool to ask whether their commercetools representative told them to fill it, or whether they want the skill to fill the empty tab. On a yes, show `changes` and get the usual yes for the run with `--confirmed`.
 - **A row replaces a value** (`from` is not `null`, and `checks` has `already-set`): use the AskUserQuestion tool to ask whether their commercetools representative told them to change these values. Only on a yes, continue as above. Otherwise skip this step: the tab stays as it is.
@@ -159,20 +159,7 @@ Store staff sign in to the POS through the retailer's identity provider: continu
 
 ## Failure reading
 
-| Symptom | Cause | Fix |
-| :--- | :--- | :--- |
-| `instore-login.mjs` says to run it in your own terminal | It was run through the agent or with `!` | The user runs it in a terminal window. |
-| The login is rejected | Wrong username, password, environment or region | Check them; the credentials come with the tenant. |
-| A run reports 401 or 403 | The token expired, or the user is not an InStore Center administrator | The user signs in again with the run's `login.command`, which switches back to the tenant picked before. Run `instore-tenant.mjs list` and confirm `current` is that tenant before the next change; if not, run `switch`. |
-| `instore-login.mjs` ends with `"ok": false` and "could not switch back to tenant" | The sign-in worked, but the tenant picked before could not be restored | Nothing was saved. Ask whether that tenant still exists for them. To start over on the default tenant, they run the login command again with `--reset-tenant`; then do Step 1's tenant pick again with `list`. |
-| `list` shows no tenant the user expects | Signed in to another environment or region | Sign in again with the right `--environment` and `--region`. |
-| `baseCurrency` is not in the Project's `currencies` | The environment's currency is not a Project currency | The user adds it in Merchant Center Project settings before activating. |
-| `project-settings` rejects the `.env` file | It is for another Project, or misses a `CTP_` variable | Use the file from Step 3, or a new download. |
-| `saved` fails | The tenant did not keep a value | Run `show`, then the update again; report the setting names. |
-| A Type create fails because the key exists | The Type was created earlier | Read it and add only the missing field definitions. |
-| The Type calls return 403 | Read-only tools, or no permission to manage Types | Set the server's tools to **All** ([commerce-mcp](./commerce-mcp.md)). |
-| `general-info` rejects a language | InStore does not support it | Pick from the list in Step 8. |
-| **Activate environment** stays disabled | A setting is missing, or no supported language | Run `show` and set what is empty; run Step 8. |
+When a run fails or a check reports `fail`, read [setup-failures](./setup-failures.md): it maps each symptom of this setup to its cause and fix.
 
 ## Checklist
 

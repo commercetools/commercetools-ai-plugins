@@ -94,7 +94,6 @@ if (!session?.hosts || !token) {
   finish(result, secrets);
 }
 secrets.push(token);
-result.environment = session.environment;
 result.region = session.region;
 const api = new InstoreApi({ apiUrl: session.hosts.api, token });
 
@@ -130,6 +129,9 @@ try {
     if (errors.length) {
       for (const e of errors) checks.push(check("input", "fail", e));
     } else {
+      if (!/^\d{3}$/.test(input.locationId)) {
+        checks.push(check("location-id", "warn", `Location IDs are usually three digits, like 001, and the POS URL carries them; ${input.locationId} is not. Confirm it with the user.`));
+      }
       const body = locationPayload(input, tenant);
       const existing = (await allLocations(api, tenantId)).find((l) => l.key === body.key);
       if (existing) {

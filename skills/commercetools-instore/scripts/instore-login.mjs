@@ -7,7 +7,7 @@
 // Writes, next to the API client's .env file:
 //   .commercetools-instore/<projectKey>/instore-token         the token (mode 600)
 //   .commercetools-instore/<projectKey>/instore-refresh-token the refreshToken cookie, for switch (mode 600)
-//   .commercetools-instore/<projectKey>/instore-session.json  environment, region, hosts and tenant
+//   .commercetools-instore/<projectKey>/instore-session.json  region, hosts and tenant
 // The token, the refresh token and the password are never printed.
 //
 // A sign-in lands on the user's default tenant. When an earlier session picked another one (with
@@ -33,7 +33,7 @@ import {
 } from "./lib/ctp.mjs";
 import { InstoreApi } from "./lib/tenant.mjs";
 
-const USAGE = `Usage: node scripts/instore-login.mjs --project-key <key> --region <region> [--environment <name>] [--reset-tenant]
+const USAGE = `Usage: node scripts/instore-login.mjs --project-key <key> --region <region> [--reset-tenant]
 
 Run it in your own terminal: it asks for your InStore Center username and password.
 
@@ -41,7 +41,6 @@ Options:
   --project-key <key>   The commercetools Project the InStore environment connects to; the token
                         is stored next to that Project's files.
   --region <region>     InStore region, as in api.instore.{region}.commercetools.com.
-  --environment <name>  InStore environment (default: production); see scripts/instore-urls.mjs.
   --reset-tenant        Forget the tenant picked before and keep the default tenant of the sign-in.
                         Pick the tenant again afterwards with instore-tenant.mjs list and switch.
 
@@ -50,7 +49,7 @@ Exit 0: signed in. Exit 1: the sign-in failed, or the tenant picked before could
 
 let flags;
 try {
-  ({ flags } = parseFlags(process.argv.slice(2), { values: ["project-key", "region", "environment"], booleans: ["help", "reset-tenant"] }));
+  ({ flags } = parseFlags(process.argv.slice(2), { values: ["project-key", "region"], booleans: ["help", "reset-tenant"] }));
 } catch (err) {
   if (err instanceof UsageError) usageExit(err.message, USAGE);
   throw err;
@@ -62,10 +61,9 @@ if (flags.help) {
 
 const { projectKey } = resolveTarget(flags);
 const region = flags.region;
-const environment = flags.environment ?? "production";
 if (!projectKey || !region) usageExit("Pass --project-key and --region.", USAGE);
-const hosts = instoreHosts(region, { environment });
-if (!hosts) usageExit(`InStore ${environment} is not hosted in ${region}. See scripts/instore-urls.mjs.`, USAGE);
+const hosts = instoreHosts(region);
+if (!hosts) usageExit(`InStore is not hosted in ${region}. See scripts/instore-urls.mjs.`, USAGE);
 if (!process.stdin.isTTY) {
   usageExit("Run this in your own terminal, not through the agent: it asks for your InStore Center password.", USAGE);
 }
@@ -87,7 +85,7 @@ function ask(question, { hidden = false } = {}) {
   });
 }
 
-process.stderr.write(`InStore Center sign-in (${environment}, ${region})\n`);
+process.stderr.write(`InStore Center sign-in (${region})\n`);
 const username = (await ask("Username: ")).trim();
 const password = await ask("Password: ", { hidden: true });
 if (!username || !password) usageExit("Username and password are both needed.", USAGE);
@@ -105,14 +103,14 @@ try {
 }
 const body = await res.json().catch(() => ({}));
 if (!res.ok || !body.success || !body.token) {
-  process.stdout.write(JSON.stringify({ ok: false, status: res.status, error: "The InStore API rejected the sign-in. Check the username and password, and that this is the right environment and region." }, null, 2) + "\n");
+  process.stdout.write(JSON.stringify({ ok: false, status: res.status, error: "The InStore API rejected the sign-in. Check the username and password, and that this is the right region." }, null, 2) + "\n");
   process.exit(1);
 }
 
 // The tenant picked before this sign-in (with switch). A login lands on the user's default tenant,
 // so without restoring it the next commands would change another tenant than the one confirmed.
 const previous = readInstoreSession(projectKey);
-const wantTenant = !flags["reset-tenant"] && previous?.environment === environment && previous?.region === region
+const wantTenant = !flags["reset-tenant"] && previous?.region === region
   ? previous.tenantId ?? null
   : null;
 
@@ -145,7 +143,6 @@ try {
     process.stdout.write(JSON.stringify({
       ok: false,
       signedIn: false,
-      environment,
       region,
       tenantId: wantTenant,
       error: `Signed in, but could not switch back to tenant ${wantTenant}, the one picked before (${String(err.message).replace(/\.$/, "")}). Nothing was saved.`,
@@ -160,14 +157,13 @@ try {
 writePrivateFile(instoreTokenFile(projectKey), token + "\n");
 if (refreshToken) writePrivateFile(instoreRefreshFile(projectKey), refreshToken + "\n");
 writeInstoreSession(projectKey, {
-  environment, region, hosts, signedInAt: new Date().toISOString(),
+  region, hosts, signedInAt: new Date().toISOString(),
   ...(clientId ? { clientId } : {}),
   ...(tenantId ? { tenantId } : {}),
 });
 process.stdout.write(JSON.stringify({
   ok: true,
   signedIn: true,
-  environment,
   region,
   tenantId,
   ...(tenantNote ? { tenant: tenantNote } : {}),

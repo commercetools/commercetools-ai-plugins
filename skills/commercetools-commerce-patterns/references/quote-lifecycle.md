@@ -1,6 +1,6 @@
 # Quote Lifecycle
 
-**Source:** https://docs.commercetools.com/api/projects/quotes
+**Source:** https://docs.commercetools.com/api/projects/quotes.md
 
 ---
 

@@ -229,7 +229,7 @@ visible until late:
   with `Product.defaultVariant`, which appears nowhere in the Import API. The
   pipeline still chooses and logs it deterministically, then cannot write it:
   products load with no default variant, the plan records the loss, and
-  setting them needs an HTTP API pass this pipeline does not do.
+  setting them needs a commerce platform APIs pass this pipeline does not do.
 
 When a catalog cannot be served, say what is missing rather than implying the
 catalog is wrong. Do **not** suggest splitting products to fit Classic — that

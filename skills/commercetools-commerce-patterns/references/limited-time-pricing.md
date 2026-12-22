@@ -12,7 +12,7 @@ In order to achieve this, you can build a price reduction import object as shown
 
 ### Using Embedded Prices
 
-When using [embedded prices](https://docs.commercetools.com/api/pricing-and-discounts-overview#embedded-prices), create the following **embedded price** import resource specifying the **validity range** (from January 26th through February 1st in our example), the **product** and **product variant** keys, and the **temporary price** ($9.99 in our case):
+When using [embedded prices](https://docs.commercetools.com/api/pricing-and-discounts-overview.md#embedded-prices), create the following **embedded price** import resource specifying the **validity range** (from January 26th through February 1st in our example), the **product** and **product variant** keys, and the **temporary price** ($9.99 in our case):
 
 ```json
 {
@@ -36,11 +36,11 @@ When using [embedded prices](https://docs.commercetools.com/api/pricing-and-disc
   }
 ```
 
-For additional details, refer to the documentation: [Importing Embedded Prices](https://docs.commercetools.com/api/import-export/price#embeddedpriceimportrequest)
+For additional details, refer to the documentation: [Importing Embedded Prices](https://docs.commercetools.com/api/import-export/import-requests.md#embeddedpriceimportrequest)
 
 ### Using Standalone Prices
 
-When using [standalone prices](https://docs.commercetools.com/api/pricing-and-discounts-overview#standalone-prices), create the following **standalone price** import resource specifying the **validity range**, the **product variant SKU**, and the **temporary price** ($9.99 in our case):
+When using [standalone prices](https://docs.commercetools.com/api/pricing-and-discounts-overview.md#standalone-prices), create the following **standalone price** import resource specifying the **validity range**, the **product variant SKU**, and the **temporary price** ($9.99 in our case):
 
 ```json
 {
@@ -54,11 +54,11 @@ When using [standalone prices](https://docs.commercetools.com/api/pricing-and-di
   }
 ```
 
-For additional details, refer to the documentation: [Importing Standalone Prices](https://docs.commercetools.com/api/import-export/standalone-price)
+For additional details, refer to the documentation: [Importing Standalone Prices](https://docs.commercetools.com/api/import-export/import-requests.md)
 
 ## Uploading multiple price records using the Import API
 
-As described in the commercetools [documentation](https://docs.commercetools.com/api/import-export/overview), up to 20 price records (either embedded prices or standalone prices) can be uploaded using the `Import API` at a time. At a high level, this process entails:
+As described in the commercetools [documentation](https://docs.commercetools.com/api/import-export/overview.md), up to 20 price records (either embedded prices or standalone prices) can be uploaded using the `Import API` at a time. At a high level, this process entails:
 
 ### Creating an Import Container
 
@@ -80,7 +80,7 @@ curl --location 'https://import.{region}.commercetools.com/{your-project-key}/im
 }
 ```
 
-For additional information on import containers and best practices, refer to [this document](https://docs.commercetools.com/api/import-export/best-practices#effective-use-of-import-containers).
+For additional information on import containers and best practices, refer to [this document](https://docs.commercetools.com/api/import-export/best-practices.md#effective-use-of-import-containers).
 
 ### Uploading prices to the Import Container
 
@@ -182,8 +182,8 @@ Once this period ends, the SKU will return to its regular price of $16.99.
 
 ## Limited Time Pricing vs. Product Discounts
 
-[Product Discounts](https://docs.commercetools.com/merchant-center/product-discounts) provide an alternative way to temporarily reduce a product's price based on specific conditions or predicates. These discounts show up as a **strikethrough** price in the Merchant Center, making them visually distinct.
+[Product Discounts](https://docs.commercetools.com/merchant-center/product-discounts.md) provide an alternative way to temporarily reduce a product's price based on specific conditions or predicates. These discounts show up as a **strikethrough** price in the Merchant Center, making them visually distinct.
 
 If your business relies on an external pricing system to manage both regular and temporary product prices, the **Limited Time Pricing** approach in this document may be a better fit than Product Discounts.
 
-Additionally, if downstream systems (such as your **Order Management System**) require information about whether a product was sold at a reduced price (i.e., non-discounted reduced price), you can **extend** the Limited Time Pricing pattern by leveraging [Custom Fields](https://docs.commercetools.com/api/projects/custom-fields). Use this to capture additional details, such as the marketing campaign associated with the special price, ensuring that data is preserved in the customer's order history.
+Additionally, if downstream systems (such as your **Order Management System**) require information about whether a product was sold at a reduced price (i.e., non-discounted reduced price), you can **extend** the Limited Time Pricing pattern by leveraging [Custom Fields](https://docs.commercetools.com/api/projects/custom-fields.md). Use this to capture additional details, such as the marketing campaign associated with the special price, ensuring that data is preserved in the customer's order history.

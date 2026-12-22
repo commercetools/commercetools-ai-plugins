@@ -59,7 +59,7 @@ A connector that exports orders beautifully may do nothing for stock. Compare th
 | **Domains** | Which of products, prices, inventory, customers/B2B, orders, invoices does it cover? | Missing domain → config (2), else 3/4 for that domain only |
 | **Direction and attribute ownership** | Does its direction model match yours, and does it respect commercetools-owned attributes? | Mismatch → 3 or 4 |
 | **Counterparty** | Does it talk to the ERP directly, or to the middleware you actually have? | Wrong counterparty → 3 or 4 |
-| **Write API** | Import API vs HTTP API for bulk domains, and can batch size/schedule be tuned? | Wrong API at your volume → 2 then 3 |
+| **Write API** | Import API vs commerce platform APIs for bulk domains, and can batch size/schedule be tuned? | Wrong API at your volume → 2 then 3 |
 | **Mapping surface** | Are field mappings, code/UoM conversions, channel and store mappings configurable? | Hardcoded mapping → 2 then 3 |
 | **Identity/linking** | Does it write the ERP identifiers back (`externalId`, `SyncInfo`, Custom Fields) the way your reconciliation needs? | No linkage → 3 |
 | **B2B** | Business Units, Associates, contract pricing, credit, PO number, invoices | Missing → 3 or 4 |

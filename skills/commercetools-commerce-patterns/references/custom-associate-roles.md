@@ -13,7 +13,7 @@ commercetools B2B supports fully customisable associate roles. Roles are the pri
 ### How do you create custom roles in commercetools?
 
 Custom associate roles are created via the Associate Roles API. See the public documentation for full details:
-[Associate Roles — commercetools documentation](https://docs.commercetools.com/api/projects/associate-roles)
+[Associate Roles — commercetools documentation](https://docs.commercetools.com/api/projects/associate-roles.md)
 
 ### Can roles be grouped above the role level (e.g. "role groups" containing 30+ users)?
 

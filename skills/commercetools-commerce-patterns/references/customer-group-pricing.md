@@ -18,9 +18,9 @@ Customer groups are typically used in conjunction with Currency Code, Country an
 ---
 
 1. If price currency and additional price selection parameters are included in product projection queries, the platform will use price selection logic to return the matching price to the customer.
-   - Reference: https://docs.commercetools.com/api/pricing-and-discounts-overview#price-selection
+   - Reference: https://docs.commercetools.com/api/pricing-and-discounts-overview.md#price-selection
 
-2. When adding lineItems to carts, the platform will use the currency and additional price selection parameters to select the same price. In order for price selection to work when calling `addLineItem`, the price selection parameters (i.e. `currencyCode`, `country`, `customerGroup`...) must be present on the cart. See: https://docs.commercetools.com/api/projects/carts
+2. When adding lineItems to carts, the platform will use the currency and additional price selection parameters to select the same price. In order for price selection to work when calling `addLineItem`, the price selection parameters (i.e. `currencyCode`, `country`, `customerGroup`...) must be present on the cart. See: https://docs.commercetools.com/api/projects/carts.md
 
 3. When defining pricing that includes price selection criteria, it is recommended to include a default price within the variant pricing model that can be used as a fall back.
 

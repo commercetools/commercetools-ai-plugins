@@ -42,7 +42,7 @@ Each `externalTaxAmount` carries `totalGross` (net + tax, in minor units) and a 
 
 ### The response-status trap (this one silently breaks every cart)
 
-An HTTP API Extension **must return `200` or `201`**. Any other status — **including `202`** — is treated by commercetools as "failed to respond properly" and **fails the triggering cart operation**. The official template shipped a `HTTP_STATUS_SUCCESS_ACCEPTED = 202` constant and returned it; on a from-template build, fix this first. A validation *rejection* uses `400` with `{ errors: [...] }`; a successful no-op is `200` with `{}` or `{ actions: [] }`.
+A commerce platform API Extension **must return `200` or `201`**. Any other status — **including `202`** — is treated by commercetools as "failed to respond properly" and **fails the triggering cart operation**. The official template shipped a `HTTP_STATUS_SUCCESS_ACCEPTED = 202` constant and returned it; on a from-template build, fix this first. A validation *rejection* uses `400` with `{ errors: [...] }`; a successful no-op is `200` with `{}` or `{ actions: [] }`.
 
 ### Latency and fail mode
 

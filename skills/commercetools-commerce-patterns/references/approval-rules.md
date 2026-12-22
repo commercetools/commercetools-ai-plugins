@@ -1,6 +1,6 @@
 # Approval Rules
 
-**Source:** https://docs.commercetools.com/api/projects/approval-rules
+**Source:** https://docs.commercetools.com/api/projects/approval-rules.md
 
 ---
 
@@ -14,7 +14,7 @@ Approval Rules are predicates defined on a Business Unit that gate Order creatio
 
 ### Approval Rules Are Predicates
 
-An Approval Rule contains a `predicate` string written in the [commercetools query predicate syntax](https://docs.commercetools.com/api/predicates/query). The predicate is evaluated against the **Order** at creation time.
+An Approval Rule contains a `predicate` string written in the [commercetools query predicate syntax](https://docs.commercetools.com/api/predicates/query.md). The predicate is evaluated against the **Order** at creation time.
 
 Common predicate fields include:
 

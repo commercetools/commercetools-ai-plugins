@@ -44,7 +44,7 @@ node "<this skill's directory>/scripts/docs-search.mjs" \
 Pass the commercetools project key and region (as in `api.{region}.commercetools.com`) only if already in your context; otherwise omit both. Never search files or ask the user for them.
 <!-- ct:docs-search:end -->
 
-(Run it from the `commercetools-integrations` skill root.) Use its output as primary grounding. Use this script rather than the commercetools Knowledge MCP tools while working in this skill; `https://docs.commercetools.com/guides/tax-integration` is good further reading.
+(Run it from the `commercetools-integrations` skill root.) Use its output as primary grounding. Use this script rather than the commercetools Knowledge MCP tools while working in this skill; `https://docs.commercetools.com/guides/tax-integration.md` is good further reading.
 
 ### Step 1 — Extract requirements (before any config or code)
 

@@ -66,7 +66,7 @@ Instead: return `200`, write the validation outcome to a custom field, and let t
 
 ### The response-status trap
 
-An HTTP API Extension **must return `200` or `201`**. Any other status — **including `202`** — is treated as a failure to respond properly and **fails the triggering cart operation** ([docs](https://docs.commercetools.com/api/projects/api-extensions.md#response)). A successful no-op is `200` with `{}` or `{ actions: [] }`. Same trap as the tax sub-area; pin it with a test.
+A commerce platform API Extension **must return `200` or `201`**. Any other status — **including `202`** — is treated as a failure to respond properly and **fails the triggering cart operation** ([docs](https://docs.commercetools.com/api/projects/api-extensions.md#response)). A successful no-op is `200` with `{}` or `{ actions: [] }`. Same trap as the tax sub-area; pin it with a test.
 
 ### Latency and fail mode
 

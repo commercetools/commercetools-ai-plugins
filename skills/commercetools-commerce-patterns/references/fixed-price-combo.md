@@ -27,7 +27,7 @@ curl --location 'https://api.{region}.commercetools.com/{{project-key}}/types' \
     "en" : "LineItem Combo type"
   },
   "resourceTypeIds" : [ "line-item" ],
-  "fieldDefinitions" : [ 
+  "fieldDefinitions" : [
       {
         "name" : "isPartOfCombo",
         "label" : {
@@ -99,7 +99,7 @@ curl --location 'https://api.{region}.commercetools.com/{{project-key}}/carts/{{
                 "comboId" : ""
                 }
             }
-            
+
           }
     ]
 }'
@@ -145,7 +145,7 @@ curl --location 'https://api.{region}.commercetools.com/{{project-key}}/carts/{{
                     "comboId" : "soup-combo-2"
                     }
             }
-            
+
           }
     ]
 }'
@@ -158,7 +158,7 @@ When the discount code is added to the cart the discount is applied only to the 
 ### Representative Cart Examples
 
 ```javascript
-# one set of combo items 
+# one set of combo items
 {
   "data": {
     "carts": {
@@ -284,7 +284,7 @@ When the discount code is added to the cart the discount is applied only to the 
 ```
 
 ```javascript
-# same cart build another combo. 1 discounted combo. 1 new item 
+# same cart build another combo. 1 discounted combo. 1 new item
 {
   "data": {
     "carts": {
@@ -696,7 +696,7 @@ Specify the desired `Product` key required to trigger the discount. For example,
 ]
 ```
 
-**Note:** While this example focuses on using the `Product` key as a predicate, you have a lot of flexibility in building the trigger pattern predicate. For a complete list, refer to the [LineItem field identifiers documentation](https://docs.commercetools.com/api/projects/predicates#lineitem-field-identifiers).
+**Note:** While this example focuses on using the `Product` key as a predicate, you have a lot of flexibility in building the trigger pattern predicate. For a complete list, refer to the [LineItem field identifiers documentation](https://docs.commercetools.com/api/projects/predicates.md#lineitem-field-identifiers).
 
 #### Set the Discount Target
 

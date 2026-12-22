@@ -1,6 +1,6 @@
 # As-Associate API
 
-**Source:** https://docs.commercetools.com/api/projects/associate-roles
+**Source:** https://docs.commercetools.com/api/projects/associate-roles.md
 
 ---
 

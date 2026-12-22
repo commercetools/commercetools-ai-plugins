@@ -14,7 +14,7 @@ The authorizer and issuer of Store Credit is usually the retailer themselves or 
 
 - **commercetools as the Source of Truth for Usage Tracking (of Store Credit)**: While commercetools captures _**transient**_ store credit data — specifically when it is applied as a payment method during checkout — it should not be used as the **permanent system of record** for credit usage. Because orders are often enriched, split, or modified by an **Order Management System (OMS)** or an **ERP** after they leave commercetools, the definitive history of credit consumption should reside in your **data warehouse** or **OMS**.
 
-- **Concurrency risks and Distributed Locking:** Since the **Source of Truth** for the balance exists in an external system, commercetools cannot natively _**"lock"**_ or _**"reserve"**_ that balance during the checkout process. It is recommended that retailers either implement a **microservices pattern** (leveraging their BFF) or utilize an [**API Extension**](https://docs.commercetools.com/api/projects/api-extensions#top) to perform a real-time _**reservation**_ or _**hold**_ call to the external ledger. Without this synchronous validation, there is a risk of concurrent transactions allowing a customer to exceed their available credit limit.
+- **Concurrency risks and Distributed Locking:** Since the **Source of Truth** for the balance exists in an external system, commercetools cannot natively _**"lock"**_ or _**"reserve"**_ that balance during the checkout process. It is recommended that retailers either implement a **microservices pattern** (leveraging their BFF) or utilize an [**API Extension**](https://docs.commercetools.com/api/projects/api-extensions.md#top) to perform a real-time _**reservation**_ or _**hold**_ call to the external ledger. Without this synchronous validation, there is a risk of concurrent transactions allowing a customer to exceed their available credit limit.
 
 ## Architectural Alignment: What to Store in commercetools
 
@@ -24,7 +24,7 @@ The following section explores how to model this store credit data by leveraging
 
 ### Approach 1: Extending the Customer Resource
 
-Leverage **Custom Fields** to extend the [**Customer**](https://docs.commercetools.com/api/projects/customers) resource. This allows you to store metadata that is retrieved automatically whenever the customer profile is loaded, making it ideal for high-performance read-only requirements. Key fields to include are:
+Leverage **Custom Fields** to extend the [**Customer**](https://docs.commercetools.com/api/projects/customers.md) resource. This allows you to store metadata that is retrieved automatically whenever the customer profile is loaded, making it ideal for high-performance read-only requirements. Key fields to include are:
 
 - `hasStoreCredit` (boolean): A flag indicating whether a customer has been issued store credit, useful for conditionally rendering UI components.
 - `storeCreditNumber` (string): A _**tokenized**_ representation of the store credit account or card number.
@@ -34,7 +34,7 @@ These fields should be kept updated using a **background or cron job** that sync
 
 ### Approach 2: Leveraging Custom Objects
 
-Utilize [**Custom Objects**](https://docs.commercetools.com/api/projects/custom-objects) (Key-Value Documents) to hold Store Credit-specific information, then associate that object with the **Customer** resource via a **Custom Field Reference**. Because Custom Objects can store any JSON-structured data, they provide a flexible container for the credit metadata.
+Utilize [**Custom Objects**](https://docs.commercetools.com/api/projects/custom-objects.md) (Key-Value Documents) to hold Store Credit-specific information, then associate that object with the **Customer** resource via a **Custom Field Reference**. Because Custom Objects can store any JSON-structured data, they provide a flexible container for the credit metadata.
 
 **Implementation Steps:**
 
@@ -47,7 +47,7 @@ Utilize [**Custom Objects**](https://docs.commercetools.com/api/projects/custom-
 
 ### Approach 3: Using the Payment Methods API
 
-The [**Payment Methods API**](https://docs.commercetools.com/api/projects/payment-methods#top) provides a native, structured way to manage a customer's tokenized payment instruments within commercetools. Unlike Custom Objects, this resource is purpose-built for the checkout lifecycle and supports advanced querying via predicates.
+The [**Payment Methods API**](https://docs.commercetools.com/api/projects/payment-methods.md#top) provides a native, structured way to manage a customer's tokenized payment instruments within commercetools. Unlike Custom Objects, this resource is purpose-built for the checkout lifecycle and supports advanced querying via predicates.
 
 **Implementation Steps:**
 

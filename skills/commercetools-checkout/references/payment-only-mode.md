@@ -17,7 +17,7 @@ metadata:
 
 # Checkout Integration
 
-Adds payment processing via the [Checkout Browser SDK](https://docs.commercetools.com/checkout/browser-sdk).
+Adds payment processing via the [Checkout Browser SDK](https://docs.commercetools.com/checkout/browser-sdk.md).
 
 ---
 

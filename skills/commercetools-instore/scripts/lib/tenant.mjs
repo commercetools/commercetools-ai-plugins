@@ -115,6 +115,8 @@ export class InstoreApi {
           : `${method} ${pathname} returned ${res.status}${json?.message ? `: ${json.message}` : ""}.`,
       );
       err.status = res.status;
+      // The API's error body, for callers that report its errors[] (path, message).
+      err.body = json;
       throw err;
     }
     return { json, res };

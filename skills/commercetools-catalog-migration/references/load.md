@@ -282,7 +282,7 @@ From the environment or `.env`, never from the committed config. See
 | `CTP_AUTH_URL`, `CTP_API_URL`, `CTP_IMPORT_URL` | override individually; https only (plain http only to `localhost`) |
 | `CTP_SCOPES` | optional; omitting it grants every scope the API Client has |
 
-The Import API is on a **different host** from the HTTP API
+The Import API is on a **different host** from the commerce platform APis
 (`https://import.{region}…`). The conventional commercetools variable set has no
 import host, so it is derived from `CTP_API_URL` when absent.
 

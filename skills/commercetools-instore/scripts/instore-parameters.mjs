@@ -116,7 +116,6 @@ if (!session?.hosts || !token) {
   finish(result, secrets);
 }
 secrets.push(token);
-result.environment = session.environment;
 result.region = session.region;
 const api = new InstoreApi({ apiUrl: session.hosts.api, token });
 
